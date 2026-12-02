@@ -1,0 +1,1597 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Expertise des infrastructures virtuelles et cloud — TD sur Azure">
+      
+      
+      
+      
+        <link rel="prev" href="../td05-donnees/">
+      
+      
+        <link rel="next" href="../td07-logirest/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>TD 6 · Supervision - INFAL200 · Travaux dirigés</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#td-6-superviser-avec-azure-monitor-et-prometheus" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-header__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            INFAL200 · Travaux dirigés
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TD 6 · Supervision
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-nav__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    INFAL200 · Travaux dirigés
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td00-compte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 0 · Prendre son compte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td01-consoles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 1 · Consoles et organisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td02-vm-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 2 · VM et Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td03-elasticite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 3 · Élasticité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td04-reseau-iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 4 · Réseau et accès
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td05-donnees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 5 · Données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 6 · Supervision
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 6 · Supervision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-les-deux-vm-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Les deux VM (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-deployer-prometheus-et-grafana-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Déployer Prometheus et Grafana (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-promql-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. PromQL (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tableau-de-bord-et-alerte-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tableau de bord et alerte (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-azure-monitor-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Azure Monitor (25 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Azure Monitor (25 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metriques-de-plateforme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métriques de plateforme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#une-alerte-de-metrique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une alerte de métrique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kql-avec-log-analytics-si-disponible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KQL avec Log Analytics (si disponible)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td07-logirest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 7 · Étude de cas Logirest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 5
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 5
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td08-finops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 8 · FinOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td09-quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 9 · Quiz de certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Annexes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/aide-memoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire Azure CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/depannage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-les-deux-vm-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Les deux VM (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-deployer-prometheus-et-grafana-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Déployer Prometheus et Grafana (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-promql-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. PromQL (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tableau-de-bord-et-alerte-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tableau de bord et alerte (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-azure-monitor-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Azure Monitor (25 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Azure Monitor (25 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metriques-de-plateforme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métriques de plateforme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#une-alerte-de-metrique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une alerte de métrique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kql-avec-log-analytics-si-disponible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KQL avec Log Analytics (si disponible)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="td-6-superviser-avec-azure-monitor-et-prometheus">TD 6 · Superviser avec Azure Monitor et Prometheus<a class="headerlink" href="#td-6-superviser-avec-azure-monitor-et-prometheus" title="Permanent link">&para;</a></h1>
+<p><strong>Durée</strong> : 2 h · <strong>Coût</strong> : 0,25 à 0,45 € · <strong>Cours</strong> : partie 8 (signaux, Azure Monitor, KQL, Prometheus, alertes)</p>
+<h2 id="objectifs">Objectifs<a class="headerlink" href="#objectifs" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Déployer une pile <strong>Prometheus + Grafana</strong> et superviser deux VM.</li>
+<li>Écrire des requêtes <strong>PromQL</strong> et une <strong>règle d'alerte</strong>.</li>
+<li>Utiliser les <strong>métriques de plateforme</strong> et les <strong>alertes</strong> d'Azure Monitor.</li>
+<li>Interroger des journaux en <strong>KQL</strong> (si Log Analytics est disponible).</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    subgraph vnet [VNet td06 · 10.60.0.0/16]
+      MON[vm-mon · $VM_SIZE_MEM&lt;br/&gt;Prometheus · Grafana · node_exporter]
+      APP[vm-app · $VM_SIZE&lt;br/&gt;node_exporter :9100]
+    end
+    MON --&gt;|scrape 15 s| APP
+    P[Votre poste] --&gt;|3000 Grafana, 9090 Prometheus&lt;br/&gt;depuis votre IP| MON
+    AZ[Azure Monitor] -. métriques de plateforme .-&gt; MON &amp; APP</code></pre>
+<h2 id="1-les-deux-vm-15-min">1. Les deux VM (15 min)<a class="headerlink" href="#1-les-deux-vm-15-min" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Quota de vCPU</p>
+<p>Ce TD utilise deux VM : <code>$VM_SIZE_MEM</code> (au moins 4 Go) et <code>$VM_SIZE</code>. Vérifiez votre quota (<code>bash scripts/audit.sh</code>, section 6) et supprimez les VM restantes des TD précédents.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>scripts/env.sh
+
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vnet-td06<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--address-prefixes<span class="w"> </span><span class="m">10</span>.60.0.0/16<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--subnet-name<span class="w"> </span>snet-mon<span class="w"> </span>--subnet-prefixes<span class="w"> </span><span class="m">10</span>.60.1.0/24<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">06</span>
+
+<span class="c1"># VM de supervision (VM_SIZE_MEM : au moins 4 Go, car Prometheus et Grafana ont besoin de mémoire)</span>
+az<span class="w"> </span>vm<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-mon<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--image<span class="w"> </span>Ubuntu2404<span class="w"> </span>--size<span class="w"> </span><span class="nv">$VM_SIZE_MEM</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--vnet-name<span class="w"> </span>vnet-td06<span class="w"> </span>--subnet<span class="w"> </span>snet-mon<span class="w"> </span>--nsg-rule<span class="w"> </span>NONE<span class="w"> </span>--public-ip-sku<span class="w"> </span>Standard<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-username<span class="w"> </span>azureuser<span class="w"> </span>--ssh-key-values<span class="w"> </span><span class="nv">$SSH_KEY</span>.pub<span class="w"> </span>--custom-data<span class="w"> </span>td02/cloud-init.yaml<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">06</span>
+
+<span class="c1"># VM supervisée</span>
+az<span class="w"> </span>vm<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-app<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--image<span class="w"> </span>Ubuntu2404<span class="w"> </span>--size<span class="w"> </span><span class="nv">$VM_SIZE</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--vnet-name<span class="w"> </span>vnet-td06<span class="w"> </span>--subnet<span class="w"> </span>snet-mon<span class="w"> </span>--nsg-rule<span class="w"> </span>NONE<span class="w"> </span>--public-ip-sku<span class="w"> </span>Standard<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-username<span class="w"> </span>azureuser<span class="w"> </span>--ssh-key-values<span class="w"> </span><span class="nv">$SSH_KEY</span>.pub<span class="w"> </span>--custom-data<span class="w"> </span>td06/cloud-init-app.yaml<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">06</span>
+
+az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--nsg-name<span class="w"> </span>vm-monNSG<span class="w"> </span>-n<span class="w"> </span>admin-mon-ip<span class="w"> </span>--priority<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--access<span class="w"> </span>Allow<span class="w"> </span>--protocol<span class="w"> </span>Tcp<span class="w"> </span>--direction<span class="w"> </span>Inbound<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source-address-prefixes<span class="w"> </span><span class="nv">$MYIP</span>/32<span class="w"> </span>--destination-port-ranges<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">3000</span><span class="w"> </span><span class="m">9090</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Et le port 9100 de vm-app ?</p>
+<p>Le NSG de <code>vm-app</code> n'a aucune règle entrante ajoutée : la règle par défaut <em>AllowVnetInBound</em> laisse <code>vm-mon</code> (même VNet) joindre le port 9100. Depuis Internet, rien n'est ouvert. <code>vm-app</code> a une IP publique uniquement pour télécharger Docker (sortie Internet).</p>
+</div>
+<h2 id="2-deployer-prometheus-et-grafana-20-min">2. Déployer Prometheus et Grafana (20 min)<a class="headerlink" href="#2-deployer-prometheus-et-grafana-20-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nv">MONIP</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-mon<span class="w"> </span>-d<span class="w"> </span>--query<span class="w"> </span>publicIps<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+<span class="nv">APPIP</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-app<span class="w"> </span>-d<span class="w"> </span>--query<span class="w"> </span>privateIps<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+
+<span class="c1"># Renseigner l'IP privée de vm-app dans la configuration</span>
+sed<span class="w"> </span><span class="s2">"s/CIBLE_VM2/</span><span class="nv">$APPIP</span><span class="s2">/"</span><span class="w"> </span>td06/prometheus.yml<span class="w"> </span>&gt;<span class="w"> </span>/tmp/prometheus.yml
+
+scp<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>-r<span class="w"> </span>td06<span class="w"> </span>azureuser@<span class="nv">$MONIP</span>:~/td06
+scp<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>/tmp/prometheus.yml<span class="w"> </span>azureuser@<span class="nv">$MONIP</span>:~/td06/prometheus.yml
+ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$MONIP</span><span class="w"> </span>cloud-init<span class="w"> </span>status<span class="w"> </span>--wait<span class="w">   </span><span class="c1"># Docker installé, groupe docker pris en compte à la connexion suivante</span>
+ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$MONIP</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/td06
+docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>web<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w">           </span><span class="c1"># le nginx du cloud-init du TD 2 n'est pas utile ici</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GRAFANA_PASSWORD</span><span class="o">=</span><span class="s1">'choisissez-un-mot-de-passe'</span>
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+docker<span class="w"> </span>compose<span class="w"> </span>ps
+curl<span class="w"> </span>-s<span class="w"> </span>localhost:9090/-/ready
+<span class="nb">exit</span>
+</code></pre></div>
+<p>Ouvrez :</p>
+<ul>
+<li><strong>Prometheus</strong> : <code>http://&lt;MONIP&gt;:9090</code> › <em>Status › Targets</em> : les trois cibles doivent être <strong>UP</strong>.</li>
+<li><strong>Grafana</strong> : <code>http://&lt;MONIP&gt;:3000</code> (utilisateur <code>admin</code>, votre mot de passe). La source de données Prometheus est déjà configurée.</li>
+</ul>
+<div class="admonition question">
+<p class="admonition-title">Si une cible est DOWN</p>
+<p>Lisez le message d'erreur dans <em>Targets</em>. Cause probable pour <code>vm-app</code> : cloud-init n'a pas fini (attendre), ou l'IP n'a pas été remplacée dans <code>prometheus.yml</code>.</p>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<ul>
+<li><strong><code>context deadline exceeded</code> ou <code>connection refused</code> sur <code>vm-app</code></strong> : node_exporter n'est pas encore lancé. Vérifiez depuis le poste avec <code>az vm run-command invoke -g $RG -n vm-app --command-id RunShellScript --scripts "cloud-init status; docker ps"</code>.</li>
+<li><strong><code>no such host</code> ou une cible <code>CIBLE_VM2:9100</code></strong> : le <code>sed</code> n'a pas remplacé l'IP. Vérifiez <code>APPIP</code>, relancez le <code>sed</code> et le <code>scp</code>, puis faites <code>docker compose restart prometheus</code>.</li>
+<li><strong>Le NSG n'est pas en cause</strong> : la règle par défaut <code>AllowVnetInBound</code> autorise le 9100 entre les deux VM du même VNet.</li>
+</ul>
+</details>
+<h2 id="3-promql-20-min">3. PromQL (20 min)<a class="headerlink" href="#3-promql-20-min" title="Permanent link">&para;</a></h2>
+<p>Dans Prometheus, onglet <strong>Query</strong>, exécutez et expliquez :</p>
+<div class="highlight"><pre><span></span><code><span class="nv">up</span>
+<span class="nv">node_memory_MemAvailable_bytes</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nv">node_memory_MemTotal_bytes</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span>
+<span class="mi">100</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="o">(</span><span class="k">avg</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="nv">vm</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="kr">rate</span><span class="o">(</span><span class="nv">node_cpu_seconds_total</span><span class="p">{</span><span class="nl">mode</span><span class="o">=</span><span class="p">"</span><span class="s">idle</span><span class="p">"}[</span><span class="s">2m</span><span class="p">]</span><span class="o">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="o">)</span>
+<span class="kr">rate</span><span class="o">(</span><span class="nv">node_network_receive_bytes_total</span><span class="p">{</span><span class="nl">device</span><span class="o">=</span><span class="p">"</span><span class="s">eth0</span><span class="p">"}[</span><span class="s">2m</span><span class="p">]</span><span class="o">)</span>
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Exercices</p>
+<ol>
+<li>Pourquoi utilise-t-on <code>rate()</code> sur <code>node_cpu_seconds_total</code> mais pas sur <code>node_memory_MemAvailable_bytes</code> ?</li>
+<li>Écrivez la requête du <strong>pourcentage d'espace disque utilisé</strong> sur <code>/</code> pour chaque VM.</li>
+<li>Complétez la règle <code>DisquePlein</code> dans <code>alert.rules.yml</code> (seuil 85 %), puis rechargez Prometheus : <code>docker compose restart prometheus</code>.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>Compteur ou jauge.</strong> <code>node_cpu_seconds_total</code> est un <strong>compteur</strong> : il ne fait qu'augmenter depuis le démarrage (secondes cumulées dans chaque mode). Sa valeur brute n'a pas de sens, seule sa <strong>vitesse</strong> en a un, d'où <code>rate()</code>. <code>node_memory_MemAvailable_bytes</code> est une <strong>jauge</strong> : elle monte et descend, et sa valeur est directement la mémoire disponible.</li>
+<li>
+<p><strong>L'espace disque utilisé</strong> :</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">node_filesystem_avail_bytes</span><span class="p">{</span><span class="nl">mountpoint</span><span class="o">=</span><span class="p">"</span><span class="s">/</span><span class="p">"}</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nv">node_filesystem_size_bytes</span><span class="p">{</span><span class="nl">mountpoint</span><span class="o">=</span><span class="p">"</span><span class="s">/</span><span class="p">"}</span><span class="o">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>La règle <code>DisquePlein</code></strong>, à ajouter dans <code>alert.rules.yml</code> avec le même retrait que les autres :</p>
+<div class="highlight"><pre><span></span><code><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">alert</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DisquePlein</span>
+<span class="w">        </span><span class="nt">expr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 &gt; 85</span>
+<span class="w">        </span><span class="nt">for</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5m</span>
+<span class="w">        </span><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> severity</span><span class="p">:</span><span class="w"> </span><span class="nv">warning</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">summary</span><span class="p">:</span><span class="w"> </span><span class="s">"Disque</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">rempli</span><span class="nv"> </span><span class="s">à</span><span class="nv"> </span><span class="s">{{</span><span class="nv"> </span><span class="s">$value</span><span class="nv"> </span><span class="s">|</span><span class="nv"> </span><span class="s">printf</span><span class="nv"> </span><span class="s">\"%.0f\"</span><span class="nv"> </span><span class="s">}}</span><span class="nv"> </span><span class="s">%</span><span class="nv"> </span><span class="s">sur</span><span class="nv"> </span><span class="s">{{</span><span class="nv"> </span><span class="s">$labels.vm</span><span class="nv"> </span><span class="s">}}"</span>
+</code></pre></div>
+<p>Vérifiez ensuite dans <strong>Status › Rules</strong> que la règle est chargée. Si Prometheus ne redémarre pas, lisez l'erreur avec <code>docker compose logs prometheus</code> : c'est presque toujours un retrait YAML.</p>
+</li>
+</ol>
+</details>
+<h2 id="4-tableau-de-bord-et-alerte-25-min">4. Tableau de bord et alerte (25 min)<a class="headerlink" href="#4-tableau-de-bord-et-alerte-25-min" title="Permanent link">&para;</a></h2>
+<p>Dans Grafana :</p>
+<ol>
+<li><strong>Dashboards › New › Import</strong>, saisissez l'identifiant <strong>1860</strong> (<em>Node Exporter Full</em>), source de données <em>Prometheus</em>.</li>
+<li>Créez votre propre tableau de bord avec trois panneaux : CPU, mémoire disponible, disque utilisé, par VM.</li>
+</ol>
+<p>Provoquez l'alerte <code>CPUElevee</code> :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>vm<span class="w"> </span>run-command<span class="w"> </span>invoke<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-app<span class="w"> </span>--command-id<span class="w"> </span>RunShellScript<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scripts<span class="w"> </span><span class="s2">"nohup stress-ng --cpu 0 --timeout 600s &gt;/dev/null 2&gt;&amp;1 &amp;"</span>
+</code></pre></div>
+<p>Dans Prometheus, onglet <strong>Alerts</strong> : l'alerte passe de <em>inactive</em> à <em>pending</em> puis <em>firing</em>.</p>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Combien de temps entre le début de la charge et l'état <em>firing</em> ? À quoi correspond chaque étape (<code>rate[2m]</code>, <code>for: 2m</code>, intervalle d'évaluation) ?</li>
+<li>Ici l'alerte reste dans Prometheus. Quel composant faudrait-il ajouter pour recevoir un e-mail ou un message Teams ?</li>
+<li>Coupez node_exporter sur <code>vm-app</code> (<code>docker stop node-exporter</code> via run-command). Quelle alerte se déclenche ?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>Environ 2 à 4 minutes</strong>, en additionnant :<ul>
+<li><strong>le scrape</strong> (15 s) : Prometheus lit les compteurs toutes les 15 secondes ;</li>
+<li><strong><code>rate(…[2m])</code></strong> : la moyenne porte sur les 2 dernières minutes, donc la valeur dépasse 80 % au bout d'une à deux minutes de charge ;</li>
+<li><strong>l'évaluation</strong> (15 s) : la règle est testée toutes les 15 secondes. Dès que l'expression est vraie, l'alerte passe en <strong><em>pending</em></strong> ;</li>
+<li><strong><code>for: 2m</code></strong> : elle doit rester vraie 2 minutes de suite pour passer en <strong><em>firing</em></strong>. Cela évite d'alerter sur un pic bref.</li>
+</ul>
+</li>
+<li><strong>Alertmanager.</strong> Prometheus évalue les règles et transmet les alertes à Alertmanager, qui les regroupe, les déduplique, les met en silence et les envoie : e-mail, Teams, Slack, PagerDuty… Il faut l'ajouter au <code>docker-compose.yml</code> et le déclarer dans la section <code>alerting</code> de <code>prometheus.yml</code>.</li>
+<li><strong><code>CibleInjoignable</code>.</strong> Prometheus n'arrive plus à lire <code>vm-app:9100</code>, donc <code>up</code> vaut 0 pour cette cible. L'alerte passe en <em>firing</em> après <code>for: 1m</code>. <code>CPUElevee</code> ne peut plus se déclencher pour <code>vm-app</code> : sans données, pas d'alerte, d'où l'importance d'une alerte sur <code>up</code>. Relancez ensuite l'exporter avec <code>docker start node-exporter</code>.</li>
+</ol>
+</details>
+<h2 id="5-azure-monitor-25-min">5. Azure Monitor (25 min)<a class="headerlink" href="#5-azure-monitor-25-min" title="Permanent link">&para;</a></h2>
+<h3 id="metriques-de-plateforme">Métriques de plateforme<a class="headerlink" href="#metriques-de-plateforme" title="Permanent link">&para;</a></h3>
+<p>Au portail : <strong>vm-app › Métriques</strong>. Affichez <em>Percentage CPU</em> (moyenne) et <em>Network In Total</em>. Ces métriques viennent de l'<strong>hôte</strong> : aucun agent n'est nécessaire.</p>
+<div class="admonition question">
+<p class="admonition-title">Question</p>
+<p>Comparez la courbe CPU d'Azure Monitor avec celle de Grafana pendant la charge. Pourquoi peuvent-elles différer légèrement ? Que voit node_exporter qu'Azure ne voit <strong>pas</strong> sans agent ? (Comparez la liste des métriques de la VM au portail avec celles de node_exporter : disque, mémoire, processus.)</p>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ul>
+<li><strong>Les courbes diffèrent un peu.</strong> Azure Monitor mesure le CPU <strong>depuis l'hôte</strong>, en moyenne par minute. node_exporter le mesure <strong>dans l'OS</strong> (<code>/proc/stat</code>), et la requête lisse sur 2 minutes (<code>rate[2m]</code>). Les instants de mesure, les fenêtres et l'agrégation (moyenne, maximum) ne sont pas les mêmes. Les deux montrent pourtant la même tendance.</li>
+<li><strong>Ce qu'Azure ne voit pas sans agent : l'intérieur de l'OS.</strong> Il ne voit pas l'<strong>espace disque</strong> utilisé dans le système de fichiers, ni les <strong>processus</strong>, ni les <strong>journaux</strong>. Pour la mémoire, il ne donne au mieux qu'une métrique globale de mémoire disponible (<em>Available Memory Bytes</em>, selon les VM), sans le détail cache, buffers et applications. node_exporter, lui, lit tout cela dans l'OS.</li>
+</ul>
+</details>
+<h3 id="une-alerte-de-metrique">Une alerte de métrique<a class="headerlink" href="#une-alerte-de-metrique" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nv">VMID</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-app<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+
+az<span class="w"> </span>monitor<span class="w"> </span>action-group<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>ag-td06<span class="w"> </span>--short-name<span class="w"> </span>agtd06<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--action<span class="w"> </span>email<span class="w"> </span>moi<span class="w"> </span>&lt;votre.adresse@exemple.fr&gt;<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">06</span>
+
+az<span class="w"> </span>monitor<span class="w"> </span>metrics<span class="w"> </span>alert<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>cpu-vm-app<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scopes<span class="w"> </span><span class="nv">$VMID</span><span class="w"> </span>--condition<span class="w"> </span><span class="s2">"avg Percentage CPU &gt; 70"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--window-size<span class="w"> </span>5m<span class="w"> </span>--evaluation-frequency<span class="w"> </span>1m<span class="w"> </span>--severity<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--action<span class="w"> </span>ag-td06<span class="w"> </span>--description<span class="w"> </span><span class="s2">"TD 6 : CPU élevé sur vm-app"</span><span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">06</span>
+</code></pre></div>
+<p>Relancez la charge et vérifiez la réception du courriel (quelques minutes).</p>
+<h3 id="kql-avec-log-analytics-si-disponible">KQL avec Log Analytics (si disponible)<a class="headerlink" href="#kql-avec-log-analytics-si-disponible" title="Permanent link">&para;</a></h3>
+<p>Cette partie demande les fournisseurs <code>Microsoft.OperationalInsights</code> et <code>Microsoft.Insights</code>.</p>
+<ol>
+<li>
+<p>Créez un espace de travail <strong>dans votre groupe de ressources</strong> :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>monitor<span class="w"> </span>log-analytics<span class="w"> </span>workspace<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>law-td06<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--retention-time<span class="w"> </span><span class="m">30</span><span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">06</span>
+</code></pre></div>
+</li>
+<li>
+<p>Au portail : <strong>vm-app › Insights › Activer</strong>, choisissez <strong>Azure Monitor Agent</strong> et l'espace <code>law-td06</code> (pas l'espace par défaut, qui serait créé dans un autre groupe : refusé).</p>
+</li>
+<li>Après 10 à 15 minutes, <strong>law-td06 › Journaux</strong>, exécutez :</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="c">// La VM envoie-t-elle des données ?</span>
+<span class="n">Heartbeat</span>
+<span class="p">|</span><span class="w"> </span><span class="k">summarize</span><span class="w"> </span><span class="n">dernier</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">TimeGenerated</span><span class="p">)</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">Computer</span>
+
+<span class="c">// CPU par tranches de 5 minutes</span>
+<span class="n">InsightsMetrics</span>
+<span class="p">|</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">Namespace</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="s">"Processor"</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="s">"UtilizationPercentage"</span>
+<span class="p">|</span><span class="w"> </span><span class="k">summarize</span><span class="w"> </span><span class="n">CPU</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">avg</span><span class="p">(</span><span class="n">Val</span><span class="p">)</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">Computer</span><span class="p">,</span><span class="w"> </span><span class="n">bin</span><span class="p">(</span><span class="n">TimeGenerated</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="n">m</span><span class="p">)</span>
+<span class="p">|</span><span class="w"> </span><span class="k">render</span><span class="w"> </span><span class="n">timechart</span>
+
+<span class="c">// Mémoire disponible (Mo)</span>
+<span class="n">InsightsMetrics</span>
+<span class="p">|</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">Namespace</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="s">"Memory"</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="s">"AvailableMB"</span>
+<span class="p">|</span><span class="w"> </span><span class="k">summarize</span><span class="w"> </span><span class="n">MemoireMo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">avg</span><span class="p">(</span><span class="n">Val</span><span class="p">)</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">Computer</span><span class="p">,</span><span class="w"> </span><span class="n">bin</span><span class="p">(</span><span class="n">TimeGenerated</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="n">m</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Synthèse</p>
+<p>Complétez un tableau comparatif Azure Monitor / Prometheus + Grafana : mise en route, ce qui est collecté sans agent, langage de requête, alertes, coût, usage multicloud.</p>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Azure Monitor</th>
+<th>Prometheus + Grafana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mise en route</td>
+<td>Immédiate pour les métriques de plateforme ; agent et règle de collecte pour l'OS</td>
+<td>Installer, configurer et héberger la pile (ici, une VM)</td>
+</tr>
+<tr>
+<td>Collecté sans agent</td>
+<td>Métriques de l'hôte : CPU, réseau, disque (IOPS, débit)</td>
+<td>Rien : il faut un exporter sur chaque cible</td>
+</tr>
+<tr>
+<td>Langage de requête</td>
+<td>KQL (journaux), explorateur de métriques</td>
+<td>PromQL</td>
+</tr>
+<tr>
+<td>Alertes</td>
+<td>Règles de métriques et de journaux, groupes d'actions (e-mail, SMS, webhook, runbook)</td>
+<td>Règles PromQL, envoi par Alertmanager</td>
+</tr>
+<tr>
+<td>Coût</td>
+<td>Métriques de plateforme gratuites ; Log Analytics facturé au Go ingéré et à la rétention</td>
+<td>Logiciels gratuits ; on paie l'hébergement, le stockage et l'exploitation</td>
+</tr>
+<tr>
+<td>Multicloud</td>
+<td>Centré sur Azure (Azure Arc pour le reste)</td>
+<td>Indépendant du fournisseur : même outil partout, sur site comme dans le cloud</td>
+</tr>
+</tbody>
+</table>
+<p>En pratique, on combine souvent les deux : Azure Monitor pour la plateforme et le journal d'activité, Prometheus et Grafana pour les applications et le multicloud. Azure propose aussi des versions managées des deux (Azure Monitor managed service for Prometheus, Azure Managed Grafana).</p>
+</details>
+<h2 id="nettoyage">Nettoyage<a class="headerlink" href="#nettoyage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>scripts/nettoyage.sh
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Espace Log Analytics</p>
+<p>Un espace supprimé reste en suppression réversible 14 jours ; il n'est plus facturé. Les règles d'alerte et le groupe d'actions sont supprimés avec le reste.</p>
+</div>
+<h2 id="ce-quil-faut-retenir">Ce qu'il faut retenir<a class="headerlink" href="#ce-quil-faut-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Prometheus</strong> tire les métriques des <strong>exporters</strong> ; <strong>Grafana</strong> les affiche ; les règles d'alerte s'écrivent en <strong>PromQL</strong>.</li>
+<li><strong>Azure Monitor</strong> fournit sans agent les métriques de l'hôte ; il faut l'<strong>agent</strong> pour l'intérieur de l'OS (espace disque, détail de la mémoire, processus) et les journaux.</li>
+<li>Une bonne alerte a un <strong>seuil</strong>, une <strong>durée</strong> et un <strong>destinataire</strong>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1606 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Expertise des infrastructures virtuelles et cloud — TD sur Azure">
+      
+      
+      
+      
+        <link rel="prev" href="../td04-reseau-iam/">
+      
+      
+        <link rel="next" href="../td06-supervision/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>TD 5 · Données - INFAL200 · Travaux dirigés</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#td-5-bases-de-donnees-et-stockage" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-header__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            INFAL200 · Travaux dirigés
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TD 5 · Données
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-nav__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    INFAL200 · Travaux dirigés
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td00-compte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 0 · Prendre son compte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td01-consoles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 1 · Consoles et organisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td02-vm-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 2 · VM et Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td03-elasticite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 3 · Élasticité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td04-reseau-iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 4 · Réseau et accès
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 5 · Données
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 5 · Données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partie-a-stockage-objet-50-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partie A · Stockage objet (50 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Partie A · Stockage objet (50 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-un-compte-et-un-conteneur-prives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Un compte et un conteneur privés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-un-acces-temporaire-le-sas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Un accès temporaire : le SAS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-proteger-les-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Protéger les données
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partie-b-base-de-donnees-managee-45-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partie B · Base de données managée (45 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Partie B · Base de données managée (45 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4-creer-un-serveur-et-une-base-azure-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Créer un serveur et une base Azure SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-se-connecter-et-creer-une-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Se connecter et créer une table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-variante-ou-comparaison-postgresql-autogere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Variante ou comparaison : PostgreSQL autogéré
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td06-supervision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 6 · Supervision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td07-logirest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 7 · Étude de cas Logirest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 5
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 5
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td08-finops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 8 · FinOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td09-quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 9 · Quiz de certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Annexes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/aide-memoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire Azure CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/depannage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partie-a-stockage-objet-50-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partie A · Stockage objet (50 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Partie A · Stockage objet (50 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-un-compte-et-un-conteneur-prives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Un compte et un conteneur privés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-un-acces-temporaire-le-sas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Un accès temporaire : le SAS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-proteger-les-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Protéger les données
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partie-b-base-de-donnees-managee-45-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partie B · Base de données managée (45 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Partie B · Base de données managée (45 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4-creer-un-serveur-et-une-base-azure-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Créer un serveur et une base Azure SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-se-connecter-et-creer-une-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Se connecter et créer une table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-variante-ou-comparaison-postgresql-autogere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Variante ou comparaison : PostgreSQL autogéré
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="td-5-bases-de-donnees-et-stockage">TD 5 · Bases de données et stockage<a class="headerlink" href="#td-5-bases-de-donnees-et-stockage" title="Permanent link">&para;</a></h1>
+<p><strong>Durée</strong> : 1 h 45 · <strong>Coût</strong> : 0,05 à 0,35 € · <strong>Cours</strong> : partie 6 (stockage objet, bases managées)</p>
+<h2 id="objectifs">Objectifs<a class="headerlink" href="#objectifs" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Créer un stockage objet <strong>privé</strong> et y donner un accès <strong>temporaire</strong> (SAS).</li>
+<li>Protéger les données : suppression réversible, versions, cycle de vie.</li>
+<li>Créer une base <strong>Azure SQL</strong> managée et s'y connecter.</li>
+<li>Comparer <strong>managé</strong> et <strong>autogéré</strong>.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Équivalences</p>
+<p>Blob Storage ≈ Amazon <strong>S3</strong> ≈ Google <strong>Cloud Storage</strong> · Azure SQL Database ≈ Amazon <strong>RDS</strong> for SQL Server ≈ Google <strong>Cloud SQL</strong>.</p>
+</div>
+<h2 id="partie-a-stockage-objet-50-min">Partie A · Stockage objet (50 min)<a class="headerlink" href="#partie-a-stockage-objet-50-min" title="Permanent link">&para;</a></h2>
+<h3 id="1-un-compte-et-un-conteneur-prives">1. Un compte et un conteneur privés<a class="headerlink" href="#1-un-compte-et-un-conteneur-prives" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>scripts/env.sh
+<span class="nb">export</span><span class="w"> </span><span class="nv">ST</span><span class="o">=</span>st<span class="nv">$RANDOM$RANDOM</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$ST</span>
+
+az<span class="w"> </span>storage<span class="w"> </span>account<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$ST</span><span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--sku<span class="w"> </span>Standard_LRS<span class="w"> </span>--kind<span class="w"> </span>StorageV2<span class="w"> </span>--access-tier<span class="w"> </span>Hot<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--allow-blob-public-access<span class="w"> </span><span class="nb">false</span><span class="w"> </span>--min-tls-version<span class="w"> </span>TLS1_2<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">05</span>
+
+<span class="c1"># Clé du compte, pour la suite du TD (en production : Entra ID plutôt que la clé)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AZURE_STORAGE_ACCOUNT</span><span class="o">=</span><span class="nv">$ST</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AZURE_STORAGE_KEY</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>storage<span class="w"> </span>account<span class="w"> </span>keys<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$ST</span><span class="w"> </span>--query<span class="w"> </span><span class="s2">"[0].value"</span><span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+
+az<span class="w"> </span>storage<span class="w"> </span>container<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>factures
+az<span class="w"> </span>storage<span class="w"> </span>blob<span class="w"> </span>upload-batch<span class="w"> </span>-d<span class="w"> </span>factures<span class="w"> </span>-s<span class="w"> </span>td05/fichiers
+az<span class="w"> </span>storage<span class="w"> </span>blob<span class="w"> </span>list<span class="w"> </span>-c<span class="w"> </span>factures<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[].{nom:name, taille:properties.contentLength, niveau:properties.blobTier}"</span><span class="w"> </span>-o<span class="w"> </span>table
+</code></pre></div>
+<p>Essayez d'ouvrir un fichier dans le navigateur :</p>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"https://</span><span class="nv">$ST</span><span class="s2">.blob.core.windows.net/factures/facture-1.txt"</span>
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Question</p>
+<p>Quelle erreur obtenez-vous ? Pourquoi est-ce le comportement souhaité ?</p>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<p>Le navigateur affiche une erreur XML : <code>PublicAccessNotPermitted</code> (« Public access is not permitted on this storage account »), car le compte a été créé avec <code>--allow-blob-public-access false</code>. Sur un compte qui autoriserait l'accès anonyme, mais avec un conteneur privé, on obtiendrait <code>ResourceNotFound</code>.</p>
+<p>C'est le comportement souhaité : des factures ne doivent <strong>jamais</strong> être lisibles par quiconque connaît l'URL. Un stockage objet est privé par défaut. On donne ensuite un accès précis : un SAS, ou un rôle de données.</p>
+</details>
+<div class="admonition note">
+<p class="admonition-title">Pourquoi la clé du compte ?</p>
+<p>Pour utiliser <code>--auth-mode login</code>, il faut un rôle de <strong>données</strong> (<em>Storage Blob Data Contributor</em>). Être <em>Owner</em> ne suffit pas : ce rôle donne les droits de <strong>gestion</strong>, pas l'accès aux données. Vous pourriez vous l'attribuer (comme au TD 4), mais la propagation prend plusieurs minutes. Pour aller vite, on utilise ici la clé du compte. En entreprise, on <strong>désactive</strong> l'accès par clé et on utilise Entra ID avec des rôles de données.</p>
+</div>
+<h3 id="2-un-acces-temporaire-le-sas">2. Un accès temporaire : le SAS<a class="headerlink" href="#2-un-acces-temporaire-le-sas" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nv">FIN</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>-d<span class="w"> </span><span class="s2">"+60 minutes"</span><span class="w"> </span><span class="s1">'+%Y-%m-%dT%H:%MZ'</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span>date<span class="w"> </span>-u<span class="w"> </span>-v+60M<span class="w"> </span><span class="s1">'+%Y-%m-%dT%H:%MZ'</span><span class="k">)</span>
+<span class="nv">SAS</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>storage<span class="w"> </span>blob<span class="w"> </span>generate-sas<span class="w"> </span>-c<span class="w"> </span>factures<span class="w"> </span>-n<span class="w"> </span>facture-1.txt<span class="w"> </span>--permissions<span class="w"> </span>r<span class="w"> </span>--expiry<span class="w"> </span><span class="nv">$FIN</span><span class="w"> </span>--https-only<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"https://</span><span class="nv">$ST</span><span class="s2">.blob.core.windows.net/factures/facture-1.txt?</span><span class="nv">$SAS</span><span class="s2">"</span>
+</code></pre></div>
+<p>Ouvrez cette URL : le fichier s'affiche. Générez ensuite un SAS qui expire dans <strong>2 minutes</strong> et vérifiez qu'il ne fonctionne plus après.</p>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Décomposez l'URL du SAS : que signifient <code>sp</code>, <code>se</code>, <code>spr</code>, <code>sig</code> ?</li>
+<li>Comment <strong>révoquer</strong> un SAS avant son expiration ? (Indice : il est signé avec la clé du compte.)</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li>
+<ul>
+<li><code>sp</code> (<em>signed permissions</em>) : les droits, ici <code>r</code> (lecture) ;</li>
+<li><code>se</code> (<em>signed expiry</em>) : la date d'expiration, en UTC ;</li>
+<li><code>spr</code> (<em>signed protocol</em>) : <code>https</code> seulement, grâce à <code>--https-only</code> ;</li>
+<li><code>sig</code> : la <strong>signature</strong> HMAC de tous les autres paramètres, calculée avec la clé du compte. Modifier un paramètre (prolonger <code>se</code>, par exemple) rend la signature invalide.</li>
+</ul>
+<p><strong>Les paramètres du SAS :</strong></p>
+<p>On voit aussi <code>sv</code> (version de l'API) et <code>sr</code> (type de ressource : <code>b</code> pour un blob).</p>
+</li>
+<li>
+<p><strong>Révoquer un SAS.</strong> Un SAS n'est enregistré nulle part : Azure vérifie seulement sa signature. Pour le révoquer avant <code>se</code>, il faut <strong>renouveler la clé</strong> qui l'a signé (<code>az storage account keys renew -g $RG -n $ST --key primary</code>). Cela invalide <strong>tous</strong> les SAS signés avec cette clé. Deux solutions plus fines :</p>
+<ul>
+<li>une <strong>stratégie d'accès stockée</strong> sur le conteneur : le SAS y fait référence, et supprimer la stratégie le révoque ;</li>
+<li>un <strong>SAS de délégation d'utilisateur</strong>, signé avec Entra ID et non avec la clé du compte. On le révoque en révoquant les clés de délégation.</li>
+</ul>
+</li>
+</ol>
+</details>
+<h3 id="3-proteger-les-donnees">3. Protéger les données<a class="headerlink" href="#3-proteger-les-donnees" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Suppression réversible des blobs et des conteneurs (7 jours) + versions</span>
+az<span class="w"> </span>storage<span class="w"> </span>account<span class="w"> </span>blob-service-properties<span class="w"> </span>update<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$ST</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-delete-retention<span class="w"> </span><span class="nb">true</span><span class="w"> </span>--delete-retention-days<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-container-delete-retention<span class="w"> </span><span class="nb">true</span><span class="w"> </span>--container-delete-retention-days<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-versioning<span class="w"> </span><span class="nb">true</span>
+
+az<span class="w"> </span>storage<span class="w"> </span>blob<span class="w"> </span>delete<span class="w"> </span>-c<span class="w"> </span>factures<span class="w"> </span>-n<span class="w"> </span>facture-2.txt
+az<span class="w"> </span>storage<span class="w"> </span>blob<span class="w"> </span>list<span class="w"> </span>-c<span class="w"> </span>factures<span class="w"> </span>--include<span class="w"> </span>d<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[].{nom:name, supprime:deleted}"</span><span class="w"> </span>-o<span class="w"> </span>table
+az<span class="w"> </span>storage<span class="w"> </span>blob<span class="w"> </span>undelete<span class="w"> </span>-c<span class="w"> </span>factures<span class="w"> </span>-n<span class="w"> </span>facture-2.txt
+</code></pre></div>
+<p>Ajoutez une règle de <strong>cycle de vie</strong> : passage en <em>Cool</em> après 30 jours, en <em>Archive</em> après 180 jours, suppression après 7 ans.</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span>/tmp/cycle.json<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<span class="s">{ "rules": [ { "enabled": true, "name": "factures-cycle", "type": "Lifecycle",</span>
+<span class="s">  "definition": {</span>
+<span class="s">    "filters": { "blobTypes": ["blockBlob"], "prefixMatch": ["factures/"] },</span>
+<span class="s">    "actions": { "baseBlob": {</span>
+<span class="s">      "tierToCool":    { "daysAfterModificationGreaterThan": 30 },</span>
+<span class="s">      "tierToArchive": { "daysAfterModificationGreaterThan": 180 },</span>
+<span class="s">      "delete":        { "daysAfterModificationGreaterThan": 2555 } } } } } ] }</span>
+<span class="s">EOF</span>
+az<span class="w"> </span>storage<span class="w"> </span>account<span class="w"> </span>management-policy<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--account-name<span class="w"> </span><span class="nv">$ST</span><span class="w"> </span>--policy<span class="w"> </span>@/tmp/cycle.json
+</code></pre></div>
+<p>Changez à la main le niveau d'un fichier et observez :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>storage<span class="w"> </span>blob<span class="w"> </span>set-tier<span class="w"> </span>-c<span class="w"> </span>factures<span class="w"> </span>-n<span class="w"> </span>facture-3.txt<span class="w"> </span>--tier<span class="w"> </span>Archive
+az<span class="w"> </span>storage<span class="w"> </span>blob<span class="w"> </span>download<span class="w"> </span>-c<span class="w"> </span>factures<span class="w"> </span>-n<span class="w"> </span>facture-3.txt<span class="w"> </span>-f<span class="w"> </span>/tmp/f3.txt
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Pourquoi le téléchargement du fichier archivé échoue-t-il ? Que faudrait-il faire, et combien de temps cela prendrait-il ?</li>
+<li>Calculez (calculatrice) le coût mensuel de <strong>1 To</strong> de factures en Hot, Cool et Archive. Pour des factures consultées une fois par an, quel niveau choisir ?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>Un blob archivé est hors ligne.</strong> Le téléchargement échoue avec <code>BlobArchived</code> (409). Il faut d'abord le <strong>réhydrater</strong>, en le repassant en <em>Hot</em> ou <em>Cool</em> : <code>az storage blob set-tier -c factures -n facture-3.txt --tier Hot --rehydrate-priority Standard</code>. La réhydratation prend <strong>jusqu'à 15 heures</strong> en priorité <em>Standard</em>, et souvent moins d'une heure en priorité <em>High</em>, plus chère.</li>
+<li><strong>Le coût mensuel de 1 To.</strong> En ordre de grandeur pour du LRS en France Central : environ 20 € en <em>Hot</em>, 10 € en <em>Cool</em> et 2 € en <em>Archive</em>. Vérifiez dans la calculatrice. En revanche, la <strong>lecture</strong> coûte de plus en plus cher du chaud vers le froid. Les niveaux froids imposent aussi une <strong>durée minimale</strong> : 30 jours en <em>Cool</em>, 180 jours en <em>Archive</em>. Pour des factures lues une fois par an et conservées 7 ans, <strong>Archive</strong> est le bon choix, si l'on accepte quelques heures d'attente pour les relire. Sinon, choisissez <em>Cold</em> ou <em>Cool</em>. C'est exactement ce que fait la règle de cycle de vie.</li>
+</ol>
+</details>
+<h2 id="partie-b-base-de-donnees-managee-45-min">Partie B · Base de données managée (45 min)<a class="headerlink" href="#partie-b-base-de-donnees-managee-45-min" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Vérifier le fournisseur</p>
+<p><code>az provider show -n Microsoft.Sql --query registrationState -o tsv</code> doit afficher <code>Registered</code> (TD 0). Sinon, passez directement à la <strong>variante PostgreSQL</strong> plus bas.</p>
+</div>
+<h3 id="4-creer-un-serveur-et-une-base-azure-sql">4. Créer un serveur et une base Azure SQL<a class="headerlink" href="#4-creer-un-serveur-et-une-base-azure-sql" title="Permanent link">&para;</a></h3>
+<p>Le niveau <strong>Basic</strong> (5 DTU) coûte moins d'un centime par heure : idéal pour un TD.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SQLSRV</span><span class="o">=</span>sql-<span class="nv">$RANDOM$RANDOM</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">SQLPWD</span><span class="o">=</span><span class="s2">"Td5-</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">6</span><span class="k">)</span><span class="s2">!"</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Mot de passe : </span><span class="nv">$SQLPWD</span><span class="s2">"</span>
+
+az<span class="w"> </span>sql<span class="w"> </span>server<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$SQLSRV</span><span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-user<span class="w"> </span>sqladmin<span class="w"> </span>--admin-password<span class="w"> </span><span class="s2">"</span><span class="nv">$SQLPWD</span><span class="s2">"</span><span class="w"> </span>--minimal-tls-version<span class="w"> </span><span class="m">1</span>.2
+<span class="c1"># az sql server create n'a pas d'option --tags : on ajoute le tag ensuite</span>
+az<span class="w"> </span>tag<span class="w"> </span>update<span class="w"> </span>--resource-id<span class="w"> </span><span class="k">$(</span>az<span class="w"> </span>sql<span class="w"> </span>server<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$SQLSRV</span><span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--operation<span class="w"> </span>merge<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">05</span>
+
+az<span class="w"> </span>sql<span class="w"> </span>db<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-s<span class="w"> </span><span class="nv">$SQLSRV</span><span class="w"> </span>-n<span class="w"> </span>produits<span class="w"> </span>--service-objective<span class="w"> </span>Basic<span class="w"> </span>--backup-storage-redundancy<span class="w"> </span>Local<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">05</span>
+
+<span class="c1"># Pare-feu : votre IP seulement</span>
+az<span class="w"> </span>sql<span class="w"> </span>server<span class="w"> </span>firewall-rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-s<span class="w"> </span><span class="nv">$SQLSRV</span><span class="w"> </span>-n<span class="w"> </span>mon-poste<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start-ip-address<span class="w"> </span><span class="nv">$MYIP</span><span class="w"> </span>--end-ip-address<span class="w"> </span><span class="nv">$MYIP</span>
+</code></pre></div>
+<h3 id="5-se-connecter-et-creer-une-table">5. Se connecter et créer une table<a class="headerlink" href="#5-se-connecter-et-creer-une-table" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Éditeur de requêtes du portail</label><label for="__tabbed_1_2">sqlcmd</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Ouvrez la base <strong>produits › Éditeur de requêtes</strong>, connectez-vous avec <code>sqladmin</code> et le mot de passe, puis collez le contenu de <code>td05/schema.sql</code>.</p>
+</div>
+<div class="tabbed-block">
+<p><code>sqlcmd</code> est préinstallé dans Cloud Shell (pensez alors à autoriser l'IP de Cloud Shell dans le pare-feu).</p>
+<div class="highlight"><pre><span></span><code>sqlcmd<span class="w"> </span>-S<span class="w"> </span><span class="nv">$SQLSRV</span>.database.windows.net<span class="w"> </span>-d<span class="w"> </span>produits<span class="w"> </span>-U<span class="w"> </span>sqladmin<span class="w"> </span>-P<span class="w"> </span><span class="s2">"</span><span class="nv">$SQLPWD</span><span class="s2">"</span><span class="w"> </span>-i<span class="w"> </span>td05/schema.sql
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Explorez ensuite au portail :</p>
+<ul>
+<li><strong>Sauvegardes</strong> : jusqu'à quelle date pouvez-vous restaurer (PITR) ?</li>
+<li><strong>Calcul + stockage</strong> : quels autres niveaux existent (vCore, serverless) ?</li>
+<li><strong>Sécurité</strong> : le chiffrement <strong>TDE</strong> est-il actif ?</li>
+</ul>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Qu'avez-vous eu à faire pour installer, sauvegarder et sécuriser cette base ? Qu'auriez-vous dû faire sur une VM ?</li>
+<li>Le pare-feu est au niveau du <strong>serveur logique</strong> : que se passe-t-il si un collègue essaie de se connecter depuis chez lui ?</li>
+<li>Comment interdire tout accès public et passer par le réseau privé ? (Cours : Private Endpoint.)</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>Presque rien.</strong> Deux commandes et une règle de pare-feu. Les <strong>sauvegardes</strong> sont automatiques, avec restauration à un instant donné sur 7 jours en Basic. Le <strong>chiffrement TDE</strong> est actif par défaut. Les <strong>correctifs</strong> et la haute disponibilité locale sont gérés par Azure. Sur une VM, il aurait fallu installer et mettre à jour le moteur et l'OS, écrire et tester les sauvegardes, configurer le chiffrement, superviser le disque et organiser la haute disponibilité.</li>
+<li><strong>Un collègue chez lui est refusé.</strong> Son IP n'est pas dans les règles du serveur logique. Le message d'erreur indique <code>Client with IP address '…' is not allowed to access the server</code>. Il faut ajouter une règle pour son IP, ce qui ne convient ni à des IP qui changent ni à beaucoup d'utilisateurs.</li>
+<li><strong>Supprimer l'accès public.</strong> Créez un <strong>Private Endpoint</strong> du serveur dans un sous-réseau du VNet. Le serveur reçoit une IP privée et une zone DNS privée <code>privatelink.database.windows.net</code>. Désactivez ensuite l'accès public (<code>az sql server update -g $RG -n $SQLSRV --enable-public-network false</code>). Les clients passent par le VNet, un VPN ou ExpressRoute.</li>
+</ol>
+</details>
+<h3 id="6-variante-ou-comparaison-postgresql-autogere">6. Variante ou comparaison : PostgreSQL autogéré<a class="headerlink" href="#6-variante-ou-comparaison-postgresql-autogere" title="Permanent link">&para;</a></h3>
+<p>Si Azure SQL n'est pas disponible, ou pour comparer, lancez PostgreSQL dans un conteneur sur une VM :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>vm<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-pg<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--image<span class="w"> </span>Ubuntu2404<span class="w"> </span>--size<span class="w"> </span><span class="nv">$VM_SIZE</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-username<span class="w"> </span>azureuser<span class="w"> </span>--ssh-key-values<span class="w"> </span><span class="nv">$SSH_KEY</span>.pub<span class="w"> </span>--nsg-rule<span class="w"> </span>NONE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--custom-data<span class="w"> </span>td02/cloud-init.yaml<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">05</span>
+az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--nsg-name<span class="w"> </span>vm-pgNSG<span class="w"> </span>-n<span class="w"> </span>ssh-mon-ip<span class="w"> </span>--priority<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--access<span class="w"> </span>Allow<span class="w"> </span>--protocol<span class="w"> </span>Tcp<span class="w"> </span>--direction<span class="w"> </span>Inbound<span class="w"> </span>--source-address-prefixes<span class="w"> </span><span class="nv">$MYIP</span>/32<span class="w"> </span>--destination-port-ranges<span class="w"> </span><span class="m">22</span>
+<span class="nv">PGIP</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-pg<span class="w"> </span>-d<span class="w"> </span>--query<span class="w"> </span>publicIps<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+scp<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>td05/schema-postgres.sql<span class="w"> </span>azureuser@<span class="nv">$PGIP</span>:~
+ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$PGIP</span><span class="w"> </span>cloud-init<span class="w"> </span>status<span class="w"> </span>--wait<span class="w">   </span><span class="c1"># Docker installé, groupe docker pris en compte à la connexion suivante</span>
+ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$PGIP</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>pg<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>td5<span class="w"> </span>-v<span class="w"> </span>pgdata:/var/lib/postgresql/data<span class="w"> </span>postgres:17
+sleep<span class="w"> </span><span class="m">5</span>
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>pg<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>&lt;<span class="w"> </span>schema-postgres.sql
+<span class="nb">exit</span>
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Comparaison managé / autogéré</p>
+<p>Complétez pour les deux solutions : sauvegarde, restauration à un instant donné, haute disponibilité, correctifs, supervision, chiffrement, effort d'exploitation, coût mensuel estimé.</p>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Azure SQL (managé)</th>
+<th>PostgreSQL sur VM (autogéré)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sauvegarde</td>
+<td>Automatique, comprise dans le prix</td>
+<td>À écrire (<code>pg_dump</code>, instantanés de disque) et à tester</td>
+</tr>
+<tr>
+<td>Restauration à un instant donné</td>
+<td>Oui, 7 jours en Basic (jusqu'à 35 jours)</td>
+<td>Seulement si l'on archive les journaux WAL</td>
+</tr>
+<tr>
+<td>Haute disponibilité</td>
+<td>Comprise ; zones et géoréplication en option</td>
+<td>À construire : réplica, bascule, deuxième VM</td>
+</tr>
+<tr>
+<td>Correctifs</td>
+<td>Appliqués par Azure</td>
+<td>OS, Docker et moteur à mettre à jour vous-même</td>
+</tr>
+<tr>
+<td>Supervision</td>
+<td>Métriques et alertes intégrées</td>
+<td>Agent ou exporter à installer (TD 6)</td>
+</tr>
+<tr>
+<td>Chiffrement</td>
+<td>TDE actif par défaut, TLS imposé</td>
+<td>Disque chiffré par Azure ; TLS et chiffrement de la base à configurer</td>
+</tr>
+<tr>
+<td>Effort d'exploitation</td>
+<td>Faible : schéma, accès, coûts</td>
+<td>Élevé : toute la pile</td>
+</tr>
+<tr>
+<td>Coût mensuel (ordre de grandeur)</td>
+<td>≈ 5 € (Basic)</td>
+<td>Prix de la VM et du disque (≈ 50 € pour <code>F1als_v7</code> 24 h sur 24), plus votre temps</td>
+</tr>
+</tbody>
+</table>
+<p>Le managé coûte moins en exploitation et souvent moins tout court pour une petite base. L'autogéré se justifie pour une version, une extension ou un réglage que le service managé ne propose pas.</p>
+</details>
+<h2 id="nettoyage">Nettoyage<a class="headerlink" href="#nettoyage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nb">unset</span><span class="w"> </span>AZURE_STORAGE_KEY<span class="w"> </span>AZURE_STORAGE_ACCOUNT
+bash<span class="w"> </span>scripts/nettoyage.sh
+</code></pre></div>
+<h2 id="ce-quil-faut-retenir">Ce qu'il faut retenir<a class="headerlink" href="#ce-quil-faut-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Un stockage objet est <strong>privé par défaut</strong> ; on partage avec des <strong>SAS</strong> courts ou des rôles de données.</li>
+<li>Suppression réversible, versions et cycle de vie protègent <strong>et</strong> réduisent les coûts.</li>
+<li>Une base <strong>managée</strong> fournit sauvegardes, chiffrement et correctifs ; on garde la main sur le schéma et les accès.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

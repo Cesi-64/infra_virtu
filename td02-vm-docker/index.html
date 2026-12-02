@@ -1,0 +1,1551 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Expertise des infrastructures virtuelles et cloud — TD sur Azure">
+      
+      
+      
+      
+        <link rel="prev" href="../td01-consoles/">
+      
+      
+        <link rel="next" href="../td03-elasticite/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>TD 2 · VM et Docker - INFAL200 · Travaux dirigés</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#td-2-vm-et-conteneur-docker" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-header__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            INFAL200 · Travaux dirigés
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TD 2 · VM et Docker
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-nav__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    INFAL200 · Travaux dirigés
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td00-compte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 0 · Prendre son compte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td01-consoles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 1 · Consoles et organisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 2 · VM et Docker
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 2 · VM et Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-creer-la-vm-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Créer la VM (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verifier-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Vérifier (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-une-image-maison-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Une image maison (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ce-qui-compose-une-vm-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ce qui compose une VM (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-arreter-ou-desallouer-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Arrêter ou désallouer (10 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonus-la-meme-vm-en-terraform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonus · La même VM en Terraform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td03-elasticite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 3 · Élasticité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td04-reseau-iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 4 · Réseau et accès
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td05-donnees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 5 · Données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td06-supervision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 6 · Supervision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td07-logirest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 7 · Étude de cas Logirest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 5
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 5
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td08-finops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 8 · FinOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td09-quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 9 · Quiz de certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Annexes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/aide-memoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire Azure CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/depannage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-creer-la-vm-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Créer la VM (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-verifier-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Vérifier (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-une-image-maison-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Une image maison (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ce-qui-compose-une-vm-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ce qui compose une VM (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-arreter-ou-desallouer-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Arrêter ou désallouer (10 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonus-la-meme-vm-en-terraform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonus · La même VM en Terraform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="td-2-vm-et-conteneur-docker">TD 2 · VM et conteneur Docker<a class="headerlink" href="#td-2-vm-et-conteneur-docker" title="Permanent link">&para;</a></h1>
+<p><strong>Durée</strong> : 1 h 30 · <strong>Coût</strong> : 0,10 à 0,15 € · <strong>Cours</strong> : partie 2 (hyperviseurs, VM cloud, Docker)</p>
+<h2 id="objectifs">Objectifs<a class="headerlink" href="#objectifs" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Déployer une machine virtuelle Linux sécurisée.</li>
+<li>Installer Docker automatiquement avec <strong>cloud-init</strong>.</li>
+<li>Construire et exécuter une image Docker.</li>
+<li>Comprendre ce qu'est une VM dans le cloud : toutes les ressources qui la composent, ce qui est facturé.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    P["Votre poste&lt;br/&gt;(adresse $MYIP)"]
+
+    subgraph AZ["Azure · groupe $RG"]
+        direction LR
+        IP["IP publique&lt;br/&gt;statique"]
+        NSG["NSG&lt;br/&gt;ports 22, 80, 8080&lt;br/&gt;source : $MYIP seulement"]
+
+        subgraph VM["VM $VM_SIZE · Ubuntu 24.04"]
+            direction TB
+            D["Docker"]
+            C1["conteneur web (nginx)&lt;br/&gt;port 80"]
+            C2["conteneur monsite&lt;br/&gt;port 8080 → 80"]
+            D --&gt; C1
+            D --&gt; C2
+        end
+    end
+
+    P --&gt; IP --&gt; NSG --&gt; D</code></pre>
+<h2 id="1-creer-la-vm-15-min">1. Créer la VM (15 min)<a class="headerlink" href="#1-creer-la-vm-15-min" title="Permanent link">&para;</a></h2>
+<p>Regardez d'abord le fichier <code>td02/cloud-init.yaml</code> : il installe Docker et lance un conteneur nginx au premier démarrage.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>scripts/env.sh
+
+az<span class="w"> </span>vm<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-td02<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image<span class="w"> </span>Ubuntu2404<span class="w"> </span>--size<span class="w"> </span><span class="nv">$VM_SIZE</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-username<span class="w"> </span>azureuser<span class="w"> </span>--ssh-key-values<span class="w"> </span><span class="nv">$SSH_KEY</span>.pub<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--custom-data<span class="w"> </span>td02/cloud-init.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--public-ip-sku<span class="w"> </span>Standard<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--nsg-rule<span class="w"> </span>NONE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">02</span>
+</code></pre></div>
+<p><code>--ssh-key-values $SSH_KEY.pub</code> dépose sur la VM la clé publique <strong>dédiée aux TD</strong>, créée par <code>env.sh</code>. On n'utilise pas <code>--generate-ssh-keys</code> : cette option réutilise <code>~/.ssh/id_rsa.pub</code> s'il existe, c'est-à-dire peut-être votre clé personnelle. Pour la même raison, chaque <code>ssh</code> précise la clé avec <code>-i $SSH_KEY</code>.</p>
+<p><code>--nsg-rule NONE</code> crée un NSG <strong>sans</strong> ouvrir le port 22 à tout Internet. On ouvre ensuite SSH et HTTP pour <strong>votre adresse IP seulement</strong> :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--nsg-name<span class="w"> </span>vm-td02NSG<span class="w"> </span>-n<span class="w"> </span>ssh-http-mon-ip<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--priority<span class="w"> </span><span class="m">100</span><span class="w"> </span>--access<span class="w"> </span>Allow<span class="w"> </span>--protocol<span class="w"> </span>Tcp<span class="w"> </span>--direction<span class="w"> </span>Inbound<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source-address-prefixes<span class="w"> </span><span class="nv">$MYIP</span>/32<span class="w"> </span>--destination-port-ranges<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="m">8080</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Depuis Cloud Shell</p>
+<p><code>$MYIP</code> n'est pas correct dans Cloud Shell. Ouvrez <a href="https://api.ipify.org">api.ipify.org</a> dans votre navigateur et faites <code>export MYIP=&lt;cette adresse&gt;</code>.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Comment cloud-init se lance-t-il ?</p>
+<p>Rien de magique : il y a trois étapes.</p>
+<ol>
+<li><strong>Le CLI envoie le fichier.</strong> <code>--custom-data</code> lit <code>td02/cloud-init.yaml</code> et l'encode en base64. Il le joint à la demande de création de la VM, dans le champ <code>customData</code> (64 Ko au maximum). Azure ne l'interprète pas : il le transmet.</li>
+<li><strong>Azure le remet à la VM.</strong> Au premier démarrage, la VM reçoit un fichier de provisionnement. Il contient son nom, l'utilisateur, la clé SSH et le custom data.</li>
+<li><strong>L'image l'exécute.</strong> L'image Ubuntu contient <strong>cloud-init</strong>, lancé par systemd à chaque démarrage. Au premier démarrage, il lit le custom data et l'applique par étapes. Il crée d'abord l'utilisateur et sa clé, installe ensuite les <code>packages</code>, puis exécute les <code>runcmd</code>.</li>
+</ol>
+<p>La ligne <code>#cloud-config</code> indique le format du fichier. S'il commençait par <code>#!/bin/bash</code>, il serait exécuté comme un simple script.</p>
+<p>À retenir :</p>
+<ul>
+<li><strong><code>az vm create</code> rend la main avant la fin de cloud-init.</strong> Docker n'est peut-être pas encore installé. D'où le <code>cloud-init status --wait</code> du début de la section 2.</li>
+<li><strong>cloud-init ne s'exécute qu'une fois par VM.</strong> Un redémarrage ne relance pas <code>runcmd</code>. nginx revient seulement grâce à <code>--restart=always</code>.</li>
+</ul>
+<p>Sur la VM, vous pourrez vérifier :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>cat<span class="w"> </span>/var/lib/cloud/instance/user-data.txt<span class="w">   </span><span class="c1"># le fichier tel que la VM l'a reçu</span>
+cloud-init<span class="w"> </span>analyze<span class="w"> </span>show<span class="w">                          </span><span class="c1"># durée de chaque étape</span>
+</code></pre></div>
+</div>
+<h2 id="2-verifier-15-min">2. Vérifier (15 min)<a class="headerlink" href="#2-verifier-15-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nv">IP</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-td02<span class="w"> </span>-d<span class="w"> </span>--query<span class="w"> </span>publicIps<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$IP</span>
+ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$IP</span><span class="w"> </span>cloud-init<span class="w"> </span>status<span class="w"> </span>--wait<span class="w">   </span><span class="c1"># attend la fin de cloud-init, puis rend la main</span>
+ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$IP</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Pourquoi deux connexions ?</p>
+<p>cloud-init ajoute <code>azureuser</code> au groupe <code>docker</code> (<code>usermod -aG docker</code>). Une session ouverte <strong>avant</strong> ne voit pas ce nouveau groupe, et <code>docker ps</code> y répond <code>permission denied</code>. La première commande attend la fin de cloud-init sans ouvrir de session. La seconde ouvre une session qui a le groupe. Si vous avez déjà ce message, faites <code>exit</code>, puis reconnectez-vous.</p>
+</div>
+<p>Sur la VM :</p>
+<div class="highlight"><pre><span></span><code>cloud-init<span class="w"> </span>status<span class="w">                      </span><span class="c1"># status: done</span>
+tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>/var/log/cloud-init-output.log
+docker<span class="w"> </span>ps
+curl<span class="w"> </span>-s<span class="w"> </span>localhost<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
+<span class="nb">exit</span>
+</code></pre></div>
+<p>Puis ouvrez <code>http://&lt;IP&gt;</code> dans votre navigateur : la page d'accueil de nginx s'affiche.</p>
+<div class="admonition tip">
+<p class="admonition-title">Si <code>docker</code> est introuvable alors que <code>cloud-init status</code> affiche <code>done</code></p>
+<p>cloud-init n'a pas pu lire le fichier et l'a ignoré sans échouer. Cherchez la raison :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'WARNING|ERROR'</span><span class="w"> </span>/var/log/cloud-init.log
+</code></pre></div>
+<p><code>Failed loading yaml blob</code> signale un YAML invalide. Un accent dans le fichier suffit : <code>az vm create --custom-data</code> l'encode en latin-1, pas en UTF-8. Les fichiers cloud-init des TD sont donc écrits sans accents. Corrigez le fichier, puis supprimez et recréez la VM : cloud-init ne s'exécute qu'au premier démarrage.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Combien de temps cloud-init a-t-il mis ? Où le voyez-vous ?</li>
+<li>Pourquoi l'utilisateur <code>azureuser</code> peut-il lancer <code>docker</code> sans <code>sudo</code> (après reconnexion) ?</li>
+<li>Que se passerait-il si la VM était dans un sous-réseau <strong>privé</strong> sans IP publique ni NAT Gateway ? (cours, partie 4)</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>Durée de cloud-init.</strong> La dernière ligne de <code>/var/log/cloud-init-output.log</code> indique la fin, avec le temps écoulé depuis le démarrage (<code>Up … seconds</code>). <code>cloud-init analyze show</code> détaille la durée de chaque étape. Comptez quelques minutes sur une petite VM. L'installation de Docker est l'étape la plus longue.</li>
+<li><strong><code>docker</code> sans <code>sudo</code>.</strong> La commande <code>usermod -aG docker azureuser</code> du <code>runcmd</code> ajoute <code>azureuser</code> au groupe <code>docker</code>. Ce groupe a le droit d'utiliser le socket <code>/var/run/docker.sock</code>. Les groupes d'un utilisateur sont lus <strong>à l'ouverture de la session</strong>. Si vous vous êtes connecté avant la fin de cloud-init, il faut donc vous reconnecter. Attention : être dans le groupe <code>docker</code> revient à être root sur la machine.</li>
+<li><strong>Sous-réseau privé.</strong> Depuis le 31 mars 2026, un nouveau sous-réseau n'a plus d'accès sortant par défaut. Sans IP publique, sans NAT Gateway et sans règle de sortie de Load Balancer, la VM n'a donc pas Internet. <code>apt</code>, <code>get.docker.com</code> et le téléchargement de l'image nginx échouent. La VM démarre, mais sans Docker, et <code>cloud-init status</code> indique une erreur. Sans IP publique, vous ne pourriez pas non plus vous y connecter en SSH depuis votre poste : il faudrait Azure Bastion ou une VM de rebond. Le TD 3 traite ce cas avec une NAT Gateway.</li>
+</ol>
+</details>
+<h2 id="3-une-image-maison-20-min">3. Une image maison (20 min)<a class="headerlink" href="#3-une-image-maison-20-min" title="Permanent link">&para;</a></h2>
+<p>Copiez l'application sur la VM, construisez l'image et lancez-la sur le port 8080 :</p>
+<div class="highlight"><pre><span></span><code>scp<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>-r<span class="w"> </span>td02/app<span class="w"> </span>azureuser@<span class="nv">$IP</span>:~/app
+ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$IP</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/app
+docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>monsite:1.0<span class="w"> </span>.
+docker<span class="w"> </span>images
+docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:80<span class="w"> </span>--name<span class="w"> </span>monsite<span class="w"> </span>monsite:1.0
+docker<span class="w"> </span>ps
+<span class="nb">exit</span>
+</code></pre></div>
+<p>Ouvrez <code>http://&lt;IP&gt;:8080</code>.</p>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Combien de <strong>couches</strong> compte votre image (<code>docker history monsite:1.0</code>) ? D'où viennent-elles ?</li>
+<li>Modifiez <code>index.html</code>, reconstruisez avec le tag <code>1.1</code>. Pourquoi la construction est-elle si rapide ?</li>
+<li>Arrêtez et supprimez le conteneur <code>web</code> : <code>docker rm -f web</code>. Le redémarrage de la VM le fera-t-il revenir ? Et <code>monsite</code> ? (Indice : option <code>--restart</code>.)</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>Les couches.</strong> Presque toutes viennent de l'image de base <code>nginx:1.27-alpine</code> : le système Alpine, l'installation de nginx, sa configuration. Le nombre exact dépend de la version de l'image. Seules les lignes du haut de <code>docker history</code> viennent de votre <code>Dockerfile</code> :<ul>
+<li><code>COPY index.html …</code> crée une vraie couche, de la taille du fichier ;</li>
+<li><code>EXPOSE 80</code> n'ajoute qu'une métadonnée (<code>0B</code>).</li>
+</ul>
+</li>
+<li><strong>La reconstruction rapide.</strong> Docker réutilise son <strong>cache</strong> couche par couche. L'image de base est déjà sur la VM : cloud-init l'a téléchargée pour le conteneur <code>web</code>. Seule l'étape <code>COPY</code> est refaite, car le contenu de <code>index.html</code> a changé. Rien n'est téléchargé.</li>
+<li><strong>Le redémarrage.</strong><ul>
+<li><code>web</code> ne revient pas. <code>--restart=always</code> est une propriété <strong>du conteneur</strong>, et <code>docker rm</code> a supprimé le conteneur. cloud-init ne relance pas non plus son <code>runcmd</code>, puisqu'il ne s'exécute qu'une fois.</li>
+<li><code>monsite</code> existe toujours, mais il reste arrêté (<code>Exited</code>). Il a été lancé sans <code>--restart</code>, donc avec la valeur par défaut <code>no</code>. Relancez-le avec <code>docker start monsite</code>. Pour qu'il redémarre seul : <code>docker update --restart=unless-stopped monsite</code>.</li>
+</ul>
+</li>
+</ol>
+</details>
+<h2 id="4-ce-qui-compose-une-vm-15-min">4. Ce qui compose une VM (15 min)<a class="headerlink" href="#4-ce-qui-compose-une-vm-15-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>resource<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--query<span class="w"> </span><span class="s2">"[].{nom:name, type:type}"</span><span class="w"> </span>-o<span class="w"> </span>table
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Compte rendu</p>
+<p>Pour chaque ressource listée, indiquez son rôle et si elle est <strong>facturée</strong>. Lesquelles le restent quand la VM est <strong>désallouée</strong> ?</p>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<p><code>az vm create</code> a créé six ressources. Leur nom est dérivé de celui de la VM.</p>
+<table>
+<thead>
+<tr>
+<th>Ressource</th>
+<th>Rôle</th>
+<th>Facturée ?</th>
+<th>VM désallouée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vm-td02</code> (machine virtuelle)</td>
+<td>Calcul : vCPU et mémoire</td>
+<td>Oui, à la seconde</td>
+<td><strong>Non</strong></td>
+</tr>
+<tr>
+<td><code>vm-td02_OsDisk_…</code> (disque managé)</td>
+<td>Disque système</td>
+<td>Oui, selon la taille <strong>provisionnée</strong></td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td><code>vm-td02PublicIP</code> (IP publique Standard)</td>
+<td>Adresse joignable depuis Internet</td>
+<td>Oui, à l'heure</td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td><code>vm-td02VMNic</code> (carte réseau)</td>
+<td>Relie la VM au sous-réseau</td>
+<td>Non</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>vm-td02NSG</code> (groupe de sécurité réseau)</td>
+<td>Pare-feu : vos règles 22, 80 et 8080</td>
+<td>Non</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>vm-td02VNET</code> (réseau virtuel)</td>
+<td>Réseau privé et son sous-réseau</td>
+<td>Non</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Une VM désallouée continue donc de coûter : son disque et son IP publique. Seule la suppression arrête tous les frais, d'où le nettoyage en fin de TD.</p>
+</details>
+<p>Observez les métriques de plateforme (collectées sans agent) :</p>
+<div class="highlight"><pre><span></span><code><span class="nv">VMID</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-td02<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+az<span class="w"> </span>monitor<span class="w"> </span>metrics<span class="w"> </span>list<span class="w"> </span>--resource<span class="w"> </span><span class="nv">$VMID</span><span class="w"> </span>--metric<span class="w"> </span><span class="s2">"Percentage CPU"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--interval<span class="w"> </span>PT5M<span class="w"> </span>--aggregation<span class="w"> </span>Average<span class="w"> </span>-o<span class="w"> </span>table
+</code></pre></div>
+<p>Lancez une charge CPU de 3 minutes, puis relisez la métrique. La hausse apparaît avec quelques minutes de retard :</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$IP</span><span class="w"> </span><span class="s2">"sudo apt-get install -y stress-ng &gt;/dev/null &amp;&amp; stress-ng --cpu 0 --timeout 180s"</span><span class="w">   </span><span class="c1"># --cpu 0 : tous les vCPU</span>
+az<span class="w"> </span>monitor<span class="w"> </span>metrics<span class="w"> </span>list<span class="w"> </span>--resource<span class="w"> </span><span class="nv">$VMID</span><span class="w"> </span>--metric<span class="w"> </span><span class="s2">"Percentage CPU"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--interval<span class="w"> </span>PT1M<span class="w"> </span>--aggregation<span class="w"> </span>Average<span class="w"> </span>-o<span class="w"> </span>table
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Et la série B ?</p>
+<p>Vous croiserez souvent des VM de <strong>série B</strong> (<code>B1s</code>, <code>B2s</code>…) dans les exemples et les cours. Ce sont des VM <em>burstables</em> : elles n'ont droit en continu qu'à une fraction de leur vCPU, leur <strong>performance de base</strong>. Quand elles consomment moins, elles accumulent des <strong>crédits CPU</strong>. Au-dessus, elles les dépensent. Crédits épuisés, la VM est bridée à sa performance de base. La métrique <code>CPU Credits Remaining</code> suit ce stock.</p>
+<p>Microsoft retire la série B v1 le <strong>15 novembre 2028</strong>, et les nouveaux abonnements ne peuvent plus en créer depuis juillet 2026. La série B v2 (<code>B2ats_v2</code>…) reste proposée. Selon votre compte, l'audit du TD 0 a pu choisir une taille v7 à <strong>performance fixe</strong> (<code>F1als_v7</code>…) ou une B v2. Regardez <code>echo $VM_SIZE</code> : si c'est une B v2, la métrique <code>CPU Credits Remaining</code> existe aussi pour votre VM.</p>
+</div>
+<h2 id="5-arreter-ou-desallouer-10-min">5. Arrêter ou désallouer (10 min)<a class="headerlink" href="#5-arreter-ou-desallouer-10-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>vm<span class="w"> </span>stop<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-td02<span class="w">          </span><span class="c1"># arrêtée mais toujours allouée : calcul facturé</span>
+az<span class="w"> </span>vm<span class="w"> </span>get-instance-view<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-td02<span class="w"> </span>--query<span class="w"> </span><span class="s2">"instanceView.statuses[1].displayStatus"</span><span class="w"> </span>-o<span class="w"> </span>tsv
+
+az<span class="w"> </span>vm<span class="w"> </span>deallocate<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-td02<span class="w">    </span><span class="c1"># désallouée : calcul non facturé</span>
+az<span class="w"> </span>vm<span class="w"> </span>get-instance-view<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-td02<span class="w"> </span>--query<span class="w"> </span><span class="s2">"instanceView.statuses[1].displayStatus"</span><span class="w"> </span>-o<span class="w"> </span>tsv
+
+az<span class="w"> </span>vm<span class="w"> </span>start<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-td02
+az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-td02<span class="w"> </span>-d<span class="w"> </span>--query<span class="w"> </span>publicIps<span class="w"> </span>-o<span class="w"> </span>tsv
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Quelle est la différence de facturation entre <code>stop</code> et <code>deallocate</code> ?</li>
+<li>L'adresse IP publique a-t-elle changé après le redémarrage ? Pourquoi ? (Indice : SKU Standard, allocation statique.)</li>
+<li>Votre taille (<code>echo $VM_SIZE</code>) a-t-elle un <strong>disque temporaire</strong> ? Vérifiez avec <code>lsblk</code> sur la VM. (Indice : la lettre <code>d</code> dans le nom des tailles, par exemple <code>F1alds_v7</code>.)</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong><code>stop</code> ou <code>deallocate</code>.</strong><ul>
+<li><code>az vm stop</code> éteint le système, mais la VM garde sa place sur le serveur physique. Le calcul reste <strong>facturé</strong>, et le CLI vous en avertit.</li>
+<li><code>az vm deallocate</code> libère ce serveur. Le calcul n'est plus facturé, mais le disque et l'IP publique le restent (section 4).</li>
+</ul>
+</li>
+<li><strong>L'IP publique.</strong> Elle n'a pas changé. Une IP publique de SKU <strong>Standard</strong> a toujours une allocation <strong>statique</strong> : l'adresse vous est réservée jusqu'à la suppression de la ressource, même VM désallouée. C'est aussi pour cela qu'elle est facturée en permanence. Les anciennes IP Basic dynamiques changeaient d'adresse, mais Microsoft les a retirées le 30 septembre 2025.</li>
+<li><strong>Le disque temporaire.</strong> Dans le nom d'une taille, la lettre <strong><code>d</code></strong> signale un disque temporaire local (<code>F1alds_v7</code>, <code>D2ads_v5</code>). Les tailles choisies par l'audit n'en ont pas : <code>lsblk</code> ne montre que le disque système. Sur une taille avec <code>d</code>, ce disque est attaché au serveur physique : après une désallocation, la VM redémarre souvent sur un autre serveur, avec un disque temporaire vide. N'y mettez que des données jetables : cache, fichiers de travail, swap.</li>
+</ol>
+</details>
+<h2 id="bonus-la-meme-vm-en-terraform">Bonus · La même VM en Terraform<a class="headerlink" href="#bonus-la-meme-vm-en-terraform" title="Permanent link">&para;</a></h2>
+<p>Le dossier <code>terraform/td02</code> décrit la même VM (VNet, sous-réseau, NSG limité à votre IP, IP publique, carte réseau, VM, cloud-init).</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>terraform/td02
+terraform<span class="w"> </span>init
+terraform<span class="w"> </span>apply<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-var<span class="w"> </span><span class="nv">subscription_id</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>account<span class="w"> </span>show<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-var<span class="w"> </span><span class="nv">resource_group</span><span class="o">=</span><span class="nv">$RG</span><span class="w"> </span>-var<span class="w"> </span><span class="nv">my_ip</span><span class="o">=</span><span class="nv">$MYIP</span><span class="w"> </span>-var<span class="w"> </span><span class="nv">vm_size</span><span class="o">=</span><span class="nv">$VM_SIZE</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-var<span class="w"> </span><span class="nv">ssh_public_key_path</span><span class="o">=</span><span class="nv">$SSH_KEY</span>.pub
+terraform<span class="w"> </span>output<span class="w"> </span>url
+terraform<span class="w"> </span>destroy<span class="w"> </span>-var<span class="w"> </span><span class="nv">subscription_id</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>account<span class="w"> </span>show<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-var<span class="w"> </span><span class="nv">resource_group</span><span class="o">=</span><span class="nv">$RG</span><span class="w"> </span>-var<span class="w"> </span><span class="nv">my_ip</span><span class="o">=</span><span class="nv">$MYIP</span><span class="w"> </span>-var<span class="w"> </span><span class="nv">vm_size</span><span class="o">=</span><span class="nv">$VM_SIZE</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-var<span class="w"> </span><span class="nv">ssh_public_key_path</span><span class="o">=</span><span class="nv">$SSH_KEY</span>.pub
+<span class="nb">cd</span><span class="w"> </span>../..
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Pourquoi <code>resource_provider_registrations = \"none\"</code> ?</p>
+<p>Par défaut, le provider Azure de Terraform enregistre de nombreux fournisseurs de ressources dans l'abonnement, ce qui ralentit le premier <code>apply</code>. Vous avez déjà enregistré ceux des TD au TD 0 : on désactive cette étape.</p>
+</div>
+<h2 id="nettoyage">Nettoyage<a class="headerlink" href="#nettoyage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>scripts/nettoyage.sh
+</code></pre></div>
+<h2 id="ce-quil-faut-retenir">Ce qu'il faut retenir<a class="headerlink" href="#ce-quil-faut-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Une VM cloud, c'est une VM, un disque, une carte réseau, une IP publique, un NSG, un VNet : <strong>tout</strong> se nettoie.</li>
+<li><strong>cloud-init</strong> rend un serveur reproductible.</li>
+<li><strong>Désallouer</strong> arrête la facturation du calcul, pas celle du disque ni de l'IP.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1367 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Expertise des infrastructures virtuelles et cloud — TD sur Azure">
+      
+      
+      
+      
+        <link rel="prev" href="../td08-finops/">
+      
+      
+        <link rel="next" href="../annexes/aide-memoire/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>TD 9 · Quiz de certification - INFAL200 · Travaux dirigés</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#td-9-quiz-de-preparation-aux-certifications" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-header__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            INFAL200 · Travaux dirigés
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TD 9 · Quiz de certification
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-nav__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    INFAL200 · Travaux dirigés
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td00-compte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 0 · Prendre son compte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td01-consoles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 1 · Consoles et organisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td02-vm-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 2 · VM et Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td03-elasticite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 3 · Élasticité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td04-reseau-iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 4 · Réseau et accès
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td05-donnees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 5 · Données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td06-supervision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 6 · Supervision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td07-logirest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 7 · Étude de cas Logirest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 5
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 5
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td08-finops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 8 · FinOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 9 · Quiz de certification
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 9 · Quiz de certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-du-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts du cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-et-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture et services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gestion-et-gouvernance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestion et gouvernance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#facturation-et-couts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Facturation et coûts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apres-le-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Après le quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Annexes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/aide-memoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire Azure CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/depannage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-du-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts du cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-et-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture et services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gestion-et-gouvernance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestion et gouvernance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#facturation-et-couts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Facturation et coûts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apres-le-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Après le quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="td-9-quiz-de-preparation-aux-certifications">TD 9 · Quiz de préparation aux certifications<a class="headerlink" href="#td-9-quiz-de-preparation-aux-certifications" title="Permanent link">&para;</a></h1>
+<p><strong>Durée</strong> : 1 h · <strong>Cours</strong> : partie 10 (AZ-900, AWS Cloud Practitioner)</p>
+<p>Répondez d'abord <strong>sans</strong> ouvrir les réponses, en 30 minutes. Notez vos réponses, puis corrigez-vous et reliez chaque erreur à un TD ou à une partie du cours.</p>
+<h2 id="concepts-du-cloud">Concepts du cloud<a class="headerlink" href="#concepts-du-cloud" title="Permanent link">&para;</a></h2>
+<p><strong>1.</strong> Une entreprise veut payer uniquement ce qu'elle consomme, sans investissement initial en matériel. Quel avantage du cloud est concerné ?</p>
+<p>a) Haute disponibilité · b) Passage de CapEx à OpEx · c) Élasticité · d) Souveraineté</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>b)</strong> Le cloud transforme des dépenses d'investissement (CapEx) en dépenses de fonctionnement (OpEx).</p>
+</details>
+<p><strong>2.</strong> Dans quel modèle le client gère-t-il le système d'exploitation ?</p>
+<p>a) SaaS · b) PaaS · c) IaaS · d) Serverless</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>c)</strong> En IaaS, le client gère l'OS, le middleware, l'application et les données.</p>
+</details>
+<p><strong>3.</strong> Un site de billetterie connaît des pics imprévisibles de quelques minutes. Quelle caractéristique du cloud répond le mieux à ce besoin ?</p>
+<p>a) Scalabilité verticale · b) Élasticité · c) Tolérance aux pannes · d) Agilité</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>b)</strong> L'élasticité ajuste automatiquement les ressources à la hausse et à la baisse.</p>
+</details>
+<p><strong>4.</strong> Dans le modèle de responsabilité partagée, qui est <strong>toujours</strong> responsable des données et des accès des utilisateurs ?</p>
+<p>a) Le fournisseur · b) Le client · c) Les deux à parts égales · d) Cela dépend du modèle</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>b)</strong> Quel que soit le modèle (IaaS, PaaS, SaaS), les données, les comptes et les accès restent de la responsabilité du client.</p>
+</details>
+<p><strong>5.</strong> Quelle est la différence entre une région et une zone de disponibilité ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p>Une <strong>région</strong> est une zone géographique contenant plusieurs datacenters ; une <strong>zone de disponibilité</strong> est un ou plusieurs datacenters physiquement séparés <strong>à l'intérieur</strong> d'une région, avec énergie, refroidissement et réseau indépendants.</p>
+</details>
+<h2 id="architecture-et-services">Architecture et services<a class="headerlink" href="#architecture-et-services" title="Permanent link">&para;</a></h2>
+<p><strong>6.</strong> Quel service Azure permet de déployer un groupe de VM identiques qui s'adapte automatiquement à la charge ?</p>
+<p>a) Availability Set · b) Virtual Machine Scale Sets · c) Azure Batch · d) Load Balancer</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>b)</strong> Équivalent AWS : Auto Scaling group.</p>
+</details>
+<p><strong>7.</strong> Quel service exécute du code en réponse à des événements, facturé à l'exécution ?</p>
+<p>a) Azure Functions / AWS Lambda · b) App Service · c) AKS / EKS · d) Virtual Machines / EC2</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>a)</strong></p>
+</details>
+<p><strong>8.</strong> Deux VNet sont appairés : A avec B, et B avec C. Une VM de A peut-elle joindre une VM de C ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>Non</strong> : le peering n'est pas transitif (TD 4). Il faut un peering A-C ou un hub avec routage.</p>
+</details>
+<p><strong>9.</strong> Quel élément filtre le trafic réseau entrant et sortant d'un sous-réseau Azure ?</p>
+<p>a) Azure Firewall uniquement · b) Network Security Group · c) Route table · d) Azure DNS</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>b)</strong> Équivalent AWS : Security Group (instance) et Network ACL (sous-réseau).</p>
+</details>
+<p><strong>10.</strong> Quel niveau d'accès Blob convient à des sauvegardes conservées 7 ans et presque jamais lues ?</p>
+<p>a) Hot · b) Cool · c) Cold · d) Archive</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>d)</strong> Archive : le moins cher en stockage, mais réhydratation de plusieurs heures. Équivalent AWS : S3 Glacier Deep Archive.</p>
+</details>
+<p><strong>11.</strong> Quelle redondance de stockage protège contre la perte d'une <strong>région</strong> entière ?</p>
+<p>a) LRS · b) ZRS · c) GRS · d) Aucune</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>c)</strong> GRS (ou GZRS) copie les données dans la région appairée.</p>
+</details>
+<p><strong>12.</strong> Un service de base de données entièrement géré, avec sauvegardes automatiques et restauration à un instant donné, compatible SQL Server :</p>
+<p>a) SQL Server sur VM · b) Azure SQL Database · c) Cosmos DB · d) Azure Files</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>b)</strong> Équivalent AWS : Amazon RDS for SQL Server.</p>
+</details>
+<p><strong>13.</strong> Pourquoi une VM d'un nouveau sous-réseau Azure, sans IP publique, ne peut-elle plus télécharger de mises à jour ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p>Depuis le 31 mars 2026, les nouveaux sous-réseaux sont <strong>privés par défaut</strong> : il faut une sortie explicite (NAT Gateway, IP publique, règles sortantes d'un Load Balancer, pare-feu) (TD 3).</p>
+</details>
+<p><strong>14.</strong> Quel service relie le réseau de l'entreprise à Azure par une liaison privée qui ne passe pas par Internet ?</p>
+<p>a) VPN Gateway · b) ExpressRoute · c) Azure Bastion · d) Front Door</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>b)</strong> Équivalent AWS : Direct Connect.</p>
+</details>
+<p><strong>15.</strong> Une VM Azure de série B a épuisé ses crédits CPU. Que se passe-t-il ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p>Ses performances sont <strong>plafonnées</strong> à son niveau de base jusqu'à ce qu'elle accumule de nouveaux crédits (TD 2, TD 3).</p>
+</details>
+<h2 id="gestion-et-gouvernance">Gestion et gouvernance<a class="headerlink" href="#gestion-et-gouvernance" title="Permanent link">&para;</a></h2>
+<p><strong>16.</strong> Quel service empêche la création de ressources hors des régions autorisées, quel que soit le rôle de l'utilisateur ?</p>
+<p>a) RBAC · b) Azure Policy · c) Verrous de ressources · d) Microsoft Defender</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>b)</strong> (TD 1, TD 4). Équivalent AWS : Service Control Policies.</p>
+</details>
+<p><strong>17.</strong> Un utilisateur a le rôle <em>Contributor</em> sur un groupe de ressources. Peut-il donner le rôle <em>Reader</em> à un collègue sur ce groupe ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>Non</strong> : <em>Contributor</em> exclut <code>Microsoft.Authorization/*/Write</code>. Il faut <em>Owner</em>, <em>User Access Administrator</em> ou <em>Role Based Access Control Administrator</em> (TD 4).</p>
+</details>
+<p><strong>18.</strong> Quel est l'ordre de la hiérarchie Azure, du plus large au plus fin ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p>Groupes d'administration → abonnements → groupes de ressources → ressources.</p>
+</details>
+<p><strong>19.</strong> Quel outil fournit des recommandations personnalisées sur le coût, la sécurité, la fiabilité et la performance ?</p>
+<p>a) Azure Monitor · b) Azure Advisor · c) Service Health · d) Cost Management</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>b)</strong> Équivalents AWS : Trusted Advisor, Compute Optimizer.</p>
+</details>
+<p><strong>20.</strong> Quelle méthode MFA résiste le mieux à l'hameçonnage ?</p>
+<p>a) SMS · b) Notification push · c) Clé FIDO2 / passkey · d) Question secrète</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>c)</strong></p>
+</details>
+<p><strong>21.</strong> Quel service Azure trace toutes les opérations de gestion (création, suppression) effectuées sur les ressources ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p>Le <strong>journal d'activité</strong> (Activity Log). Équivalent AWS : CloudTrail.</p>
+</details>
+<p><strong>22.</strong> Quel langage interroge les journaux d'un espace Log Analytics ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>KQL</strong> (Kusto Query Language) (TD 6).</p>
+</details>
+<h2 id="facturation-et-couts">Facturation et coûts<a class="headerlink" href="#facturation-et-couts" title="Permanent link">&para;</a></h2>
+<p><strong>23.</strong> Quels transferts réseau sont généralement <strong>gratuits</strong> ?</p>
+<p>a) Entrants vers le cloud · b) Sortants vers Internet · c) Entre régions · d) Tous</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>a)</strong> Les données entrantes (ingress) sont gratuites ; le sortant (egress) et l'inter-régions sont facturés.</p>
+</details>
+<p><strong>24.</strong> Une charge stable, 24 h sur 24 pendant 3 ans : quelle option de prix réduit le plus le coût du calcul ?</p>
+<p>a) À la demande · b) Réservation 3 ans · c) Spot · d) Savings plan 1 an</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>b)</strong> Spot serait moins cher mais sans garantie : inadapté à une charge permanente.</p>
+</details>
+<p><strong>25.</strong> Une VM est arrêtée depuis le système d'exploitation (<code>shutdown</code>). Est-elle encore facturée ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>Oui</strong> pour le calcul, tant qu'elle n'est pas <strong>désallouée</strong> ; les disques restent facturés dans tous les cas (TD 2).</p>
+</details>
+<p><strong>26.</strong> Quel outil estime le coût d'une architecture <strong>avant</strong> de la déployer ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p>La <strong>calculatrice de prix</strong> (Pricing Calculator) ; le calculateur de TCO compare avec le sur site.</p>
+</details>
+<p><strong>27.</strong> À quoi servent les tags dans une démarche FinOps ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p>À <strong>attribuer</strong> les coûts (application, environnement, centre de coûts, responsable) pour le showback ou le chargeback (TD 8).</p>
+</details>
+<p><strong>28.</strong> Un budget Azure atteint 100 %. Les ressources sont-elles arrêtées automatiquement ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p><strong>Non</strong> : un budget déclenche des <strong>alertes</strong> (et éventuellement un groupe d'actions qu'il faut programmer). Il n'arrête rien par lui-même et les coûts remontent avec retard.</p>
+</details>
+<p><strong>29.</strong> Quel cadre définit les phases <em>Informer, Optimiser, Opérer</em> ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p>Le <strong>FinOps Framework</strong> de la FinOps Foundation.</p>
+</details>
+<p><strong>30.</strong> Quel type d'instance convient à un traitement par lots interruptible, au coût le plus bas ?</p>
+<details class="success">
+<summary>Réponse</summary>
+<p>Les instances <strong>Spot</strong> (Azure Spot, AWS Spot, Google Spot VMs).</p>
+</details>
+<h2 id="apres-le-quiz">Après le quiz<a class="headerlink" href="#apres-le-quiz" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Comptez vos bonnes réponses par partie. Moins de 80 % sur une partie : c'est elle à réviser.</li>
+<li>Parcours gratuits : <strong>Microsoft Learn</strong> (AZ-900), <strong>AWS Skill Builder</strong> (Cloud Practitioner).</li>
+<li>Dernière vérification de la semaine :</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>scripts/env.sh
+az<span class="w"> </span>resource<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-o<span class="w"> </span>table<span class="w">     </span><span class="c1"># doit être vide</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

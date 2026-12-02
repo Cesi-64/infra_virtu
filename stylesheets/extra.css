@@ -1,0 +1,15 @@
+/* ===== INFAL200 · couleurs et pleine largeur ===== */
+:root {
+  --md-primary-fg-color: #3f51b5;
+  --md-accent-fg-color: #00bcd4;
+}
+.md-grid { max-width: none; }
+.md-main__inner { margin-left: 0; margin-right: 0; }
+.md-content__inner { margin-left: 1.5rem; margin-right: 1.5rem; }
+
+.md-typeset .admonition, .md-typeset details { border-radius: 8px; border-left-width: 4px; }
+.md-typeset pre > code { font-size: 0.85em; }
+.md-typeset__table { display: block; }
+.md-typeset table:not([class]) { display: table; width: 100%; border-radius: 8px; overflow: hidden; }
+.md-typeset table:not([class]) th { background-color: var(--md-primary-fg-color); color: white; }
+.md-footer-meta { background-color: var(--md-primary-fg-color); }

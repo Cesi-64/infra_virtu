@@ -1,0 +1,1662 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Expertise des infrastructures virtuelles et cloud — TD sur Azure">
+      
+      
+      
+      
+        <link rel="prev" href="../td03-elasticite/">
+      
+      
+        <link rel="next" href="../td05-donnees/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>TD 4 · Réseau et accès - INFAL200 · Travaux dirigés</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#td-4-reseau-et-acces-securises" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-header__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            INFAL200 · Travaux dirigés
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TD 4 · Réseau et accès
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-nav__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    INFAL200 · Travaux dirigés
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td00-compte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 0 · Prendre son compte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td01-consoles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 1 · Consoles et organisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td02-vm-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 2 · VM et Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td03-elasticite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 3 · Élasticité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 4 · Réseau et accès
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 4 · Réseau et accès
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-le-reseau-segmente-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Le réseau segmenté (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-filtrer-entre-sous-reseaux-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Filtrer entre sous-réseaux (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-peering-et-non-transitivite-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Peering et non-transitivité (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-authentifier-autoriser-encadrer-30-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Authentifier, autoriser, encadrer (30 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Authentifier, autoriser, encadrer (30 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-vos-droits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Vos droits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-une-identite-managee-sans-droits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Une identité managée… sans droits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-les-garde-fous-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Les garde-fous (Policy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td05-donnees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 5 · Données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td06-supervision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 6 · Supervision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td07-logirest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 7 · Étude de cas Logirest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 5
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 5
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td08-finops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 8 · FinOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td09-quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 9 · Quiz de certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Annexes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/aide-memoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire Azure CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/depannage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-le-reseau-segmente-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Le réseau segmenté (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-filtrer-entre-sous-reseaux-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Filtrer entre sous-réseaux (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-peering-et-non-transitivite-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Peering et non-transitivité (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-authentifier-autoriser-encadrer-30-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Authentifier, autoriser, encadrer (30 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Authentifier, autoriser, encadrer (30 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-vos-droits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Vos droits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-une-identite-managee-sans-droits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Une identité managée… sans droits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-les-garde-fous-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Les garde-fous (Policy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="td-4-reseau-et-acces-securises">TD 4 · Réseau et accès sécurisés<a class="headerlink" href="#td-4-reseau-et-acces-securises" title="Permanent link">&para;</a></h1>
+<p><strong>Durée</strong> : 2 h · <strong>Coût</strong> : 0,25 à 0,40 € · <strong>Cours</strong> : parties 4 et 5 (VNet, NSG, peering, IAM, RBAC, Policy)</p>
+<h2 id="objectifs">Objectifs<a class="headerlink" href="#objectifs" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Construire un VNet segmenté en sous-réseaux, filtré par des <strong>NSG</strong> et des <strong>ASG</strong>.</li>
+<li>Relier deux réseaux par <strong>peering</strong> et constater la non-transitivité.</li>
+<li>Distinguer <strong>authentification</strong>, <strong>autorisation RBAC</strong> et <strong>policy</strong> en provoquant chaque type de refus.</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    P[Votre poste] --&gt;|SSH depuis votre IP| W
+    subgraph vnet-a [VNet A · 10.40.0.0/16]
+      subgraph web [snet-web · NSG]
+        W[vm-web&lt;br/&gt;ASG web]
+      end
+      subgraph data [snet-data · NSG]
+        D[vm-data&lt;br/&gt;ASG data&lt;br/&gt;pas d'IP publique]
+      end
+    end
+    W --&gt;|8080 autorisé| D
+    W -.-&gt;|22 refusé| D
+    subgraph vnet-b [VNet B · 10.41.0.0/16]
+      B[vm-b]
+    end
+    vnet-a &lt;--&gt;|peering| vnet-b</code></pre>
+<h2 id="1-le-reseau-segmente-20-min">1. Le réseau segmenté (20 min)<a class="headerlink" href="#1-le-reseau-segmente-20-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>scripts/env.sh
+
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vnet-a<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--address-prefixes<span class="w"> </span><span class="m">10</span>.40.0.0/16<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--subnet-name<span class="w"> </span>snet-web<span class="w"> </span>--subnet-prefixes<span class="w"> </span><span class="m">10</span>.40.1.0/24<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>subnet<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--vnet-name<span class="w"> </span>vnet-a<span class="w"> </span>-n<span class="w"> </span>snet-data<span class="w"> </span>--address-prefixes<span class="w"> </span><span class="m">10</span>.40.2.0/24
+
+<span class="c1"># Groupes de sécurité d'application : des rôles plutôt que des adresses IP</span>
+az<span class="w"> </span>network<span class="w"> </span>asg<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>asg-web<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+az<span class="w"> </span>network<span class="w"> </span>asg<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>asg-data<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+
+<span class="c1"># Un NSG par sous-réseau</span>
+az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>nsg-web<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>nsg-data<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--nsg-name<span class="w"> </span>nsg-web<span class="w"> </span>-n<span class="w"> </span>ssh-mon-ip<span class="w"> </span>--priority<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--access<span class="w"> </span>Allow<span class="w"> </span>--protocol<span class="w"> </span>Tcp<span class="w"> </span>--direction<span class="w"> </span>Inbound<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source-address-prefixes<span class="w"> </span><span class="nv">$MYIP</span>/32<span class="w"> </span>--destination-port-ranges<span class="w"> </span><span class="m">22</span>
+
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>subnet<span class="w"> </span>update<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--vnet-name<span class="w"> </span>vnet-a<span class="w"> </span>-n<span class="w"> </span>snet-web<span class="w"> </span>--network-security-group<span class="w"> </span>nsg-web
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>subnet<span class="w"> </span>update<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--vnet-name<span class="w"> </span>vnet-a<span class="w"> </span>-n<span class="w"> </span>snet-data<span class="w"> </span>--network-security-group<span class="w"> </span>nsg-data
+</code></pre></div>
+<p>Deux VM : <code>vm-web</code> avec IP publique, <code>vm-data</code> <strong>sans</strong> IP publique.</p>
+<div class="admonition warning">
+<p class="admonition-title">Quota de vCPU</p>
+<p>Ce TD utilise jusqu'à <strong>trois</strong> VM <code>$VM_SIZE</code> en même temps (<code>vm-web</code>, <code>vm-data</code>, puis <code>vm-b</code>). Avec une taille à 2 vCPU, cela fait 6 vCPU. Vérifiez votre quota (<code>bash scripts/audit.sh</code>, section 6) et supprimez les VM restantes des TD précédents. Si <code>vm-b</code> est refusée pour quota (<code>QuotaExceeded</code>), supprimez <code>vm-data</code>, qui ne sert plus après la section 2 : <code>az vm delete -g $RG -n vm-data --yes</code>.</p>
+</div>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>vm<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-web<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--image<span class="w"> </span>Ubuntu2404<span class="w"> </span>--size<span class="w"> </span><span class="nv">$VM_SIZE</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--vnet-name<span class="w"> </span>vnet-a<span class="w"> </span>--subnet<span class="w"> </span>snet-web<span class="w"> </span>--asgs<span class="w"> </span>asg-web<span class="w"> </span>--nsg<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--public-ip-sku<span class="w"> </span>Standard<span class="w"> </span>--admin-username<span class="w"> </span>azureuser<span class="w"> </span>--ssh-key-values<span class="w"> </span><span class="nv">$SSH_KEY</span>.pub<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+
+az<span class="w"> </span>vm<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-data<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--image<span class="w"> </span>Ubuntu2404<span class="w"> </span>--size<span class="w"> </span><span class="nv">$VM_SIZE</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--vnet-name<span class="w"> </span>vnet-a<span class="w"> </span>--subnet<span class="w"> </span>snet-data<span class="w"> </span>--asgs<span class="w"> </span>asg-data<span class="w"> </span>--nsg<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--public-ip-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span>--admin-username<span class="w"> </span>azureuser<span class="w"> </span>--ssh-key-values<span class="w"> </span><span class="nv">$SSH_KEY</span>.pub<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+</code></pre></div>
+<p><code>--nsg ""</code> : pas de NSG sur la carte réseau, ce sont ceux des sous-réseaux qui filtrent.</p>
+<p>Sur <code>vm-data</code>, lancez un petit serveur web sur le port 8080 (sans SSH : par la commande à distance d'Azure) :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>vm<span class="w"> </span>run-command<span class="w"> </span>invoke<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-data<span class="w"> </span>--command-id<span class="w"> </span>RunShellScript<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scripts<span class="w"> </span><span class="s2">"nohup python3 -m http.server 8080 --directory /etc &gt;/dev/null 2&gt;&amp;1 &amp;"</span>
+<span class="nv">DATAIP</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-data<span class="w"> </span>-d<span class="w"> </span>--query<span class="w"> </span>privateIps<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$DATAIP</span>
+<span class="nv">WEBIP</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-web<span class="w"> </span>-d<span class="w"> </span>--query<span class="w"> </span>publicIps<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$WEBIP</span>
+</code></pre></div>
+<h2 id="2-filtrer-entre-sous-reseaux-25-min">2. Filtrer entre sous-réseaux (25 min)<a class="headerlink" href="#2-filtrer-entre-sous-reseaux-25-min" title="Permanent link">&para;</a></h2>
+<p>Depuis <code>vm-web</code>, testez l'accès à <code>vm-data</code> :</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$WEBIP</span><span class="w"> </span><span class="s2">"curl -s -m 5 -o /dev/null -w 'HTTP 8080 : %{http_code}\n' http://</span><span class="nv">$DATAIP</span><span class="s2">:8080/ ; nc -zv -w 3 </span><span class="nv">$DATAIP</span><span class="s2"> 22"</span>
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Question</p>
+<p>Les deux accès fonctionnent alors que <code>nsg-data</code> n'a <strong>aucune</strong> règle. Pourquoi ? (Affichez les règles par défaut : <code>az network nsg rule list -g $RG --nsg-name nsg-data --include-default -o table</code>.)</p>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<p>Un NSG sans règle n'est pas vide : il contient trois <strong>règles par défaut</strong> en entrée, de priorité 65000 à 65500.</p>
+<table>
+<thead>
+<tr>
+<th>Priorité</th>
+<th>Nom</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>65000</td>
+<td><code>AllowVnetInBound</code></td>
+<td>Autorise <strong>tout</strong> le trafic venant du VNet (et des réseaux appairés)</td>
+</tr>
+<tr>
+<td>65001</td>
+<td><code>AllowAzureLoadBalancerInBound</code></td>
+<td>Autorise les sondes du Load Balancer</td>
+</tr>
+<tr>
+<td>65500</td>
+<td><code>DenyAllInBound</code></td>
+<td>Refuse tout le reste, dont Internet</td>
+</tr>
+</tbody>
+</table>
+<p><code>vm-web</code> est dans le même VNet : <code>AllowVnetInBound</code> laisse passer le 8080 <strong>et</strong> le 22. Les règles par défaut ne se suppriment pas, mais on peut les <strong>précéder</strong> par une règle de priorité plus forte (nombre plus petit).</p>
+</details>
+<p>Appliquez le moindre privilège : seul le rôle <strong>web</strong> peut joindre le rôle <strong>data</strong>, et seulement sur 8080 ; tout autre trafic interne est refusé.</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--nsg-name<span class="w"> </span>nsg-data<span class="w"> </span>-n<span class="w"> </span>web-vers-data-8080<span class="w"> </span>--priority<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--access<span class="w"> </span>Allow<span class="w"> </span>--protocol<span class="w"> </span>Tcp<span class="w"> </span>--direction<span class="w"> </span>Inbound<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source-asgs<span class="w"> </span>asg-web<span class="w"> </span>--destination-asgs<span class="w"> </span>asg-data<span class="w"> </span>--destination-port-ranges<span class="w"> </span><span class="m">8080</span>
+
+az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--nsg-name<span class="w"> </span>nsg-data<span class="w"> </span>-n<span class="w"> </span>refus-vnet<span class="w"> </span>--priority<span class="w"> </span><span class="m">4000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--access<span class="w"> </span>Deny<span class="w"> </span>--protocol<span class="w"> </span><span class="s1">'*'</span><span class="w"> </span>--direction<span class="w"> </span>Inbound<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source-address-prefixes<span class="w"> </span>VirtualNetwork<span class="w"> </span>--destination-address-prefixes<span class="w"> </span><span class="s1">'*'</span><span class="w"> </span>--destination-port-ranges<span class="w"> </span><span class="s1">'*'</span>
+</code></pre></div>
+<p>Retestez la même commande SSH.</p>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Quel accès passe encore, lequel est bloqué ?</li>
+<li>Pourquoi une règle de priorité 4000 et pas 100 ?</li>
+<li>Quel est l'intérêt des ASG par rapport à une règle écrite avec <code>10.40.1.0/24</code> ?</li>
+<li>Utilisez <strong>Network Watcher › Vérification du flux IP</strong> au portail (ou <code>az network watcher test-ip-flow</code>) pour confirmer quelle règle décide.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>Le 8080 passe, le 22 est bloqué.</strong> Le 8080 correspond à la règle 100 (<code>web-vers-data-8080</code>). Le 22 n'y correspond pas : il descend jusqu'à <code>refus-vnet</code> (4000), qui refuse avant <code>AllowVnetInBound</code> (65000). <code>nc</code> affiche un délai dépassé.</li>
+<li><strong>La priorité 4000.</strong> Les règles sont évaluées de la plus petite priorité à la plus grande, et la première qui correspond décide. Avec un refus à 100, il faudrait placer chaque autorisation avant. Avec un refus à 4000, on garde toute la plage 100 à 3999 pour de futures autorisations, et le refus reste le dernier filet avant les règles par défaut.</li>
+<li><strong>L'intérêt des ASG.</strong> La règle exprime un <strong>rôle</strong> (« web vers data ») et non une adresse. Une nouvelle VM web placée dans <code>asg-web</code> est couverte sans modifier la règle, même dans un autre sous-réseau. Une VM d'un autre rôle placée par erreur dans <code>snet-web</code>, elle, n'obtient pas l'accès.</li>
+<li><strong>Vérification du flux IP.</strong> Par exemple : <code>az network watcher test-ip-flow -g $RG --vm vm-data --direction Inbound --protocol TCP --local $DATAIP:22 --remote &lt;IP privée de vm-web&gt;:50000</code>. Le résultat est <code>Deny</code> avec la règle <code>refus-vnet</code>, et <code>Allow</code> avec <code>web-vers-data-8080</code> pour le port 8080.</li>
+</ol>
+</details>
+<h2 id="3-peering-et-non-transitivite-25-min">3. Peering et non-transitivité (25 min)<a class="headerlink" href="#3-peering-et-non-transitivite-25-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vnet-b<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--address-prefixes<span class="w"> </span><span class="m">10</span>.41.0.0/16<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--subnet-name<span class="w"> </span>snet-b<span class="w"> </span>--subnet-prefixes<span class="w"> </span><span class="m">10</span>.41.1.0/24<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+az<span class="w"> </span>vm<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-b<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--image<span class="w"> </span>Ubuntu2404<span class="w"> </span>--size<span class="w"> </span><span class="nv">$VM_SIZE</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--vnet-name<span class="w"> </span>vnet-b<span class="w"> </span>--subnet<span class="w"> </span>snet-b<span class="w"> </span>--public-ip-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span>--nsg<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-username<span class="w"> </span>azureuser<span class="w"> </span>--ssh-key-values<span class="w"> </span><span class="nv">$SSH_KEY</span>.pub<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+<span class="nv">BIP</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-b<span class="w"> </span>-d<span class="w"> </span>--query<span class="w"> </span>privateIps<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+
+ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$WEBIP</span><span class="w"> </span><span class="s2">"ping -c 2 -W 2 </span><span class="nv">$BIP</span><span class="s2">"</span><span class="w">      </span><span class="c1"># échec : réseaux isolés</span>
+</code></pre></div>
+<p>Créez le peering dans <strong>les deux sens</strong> :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>peering<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>a-vers-b<span class="w"> </span>--vnet-name<span class="w"> </span>vnet-a<span class="w"> </span>--remote-vnet<span class="w"> </span>vnet-b<span class="w"> </span>--allow-vnet-access
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>peering<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>b-vers-a<span class="w"> </span>--vnet-name<span class="w"> </span>vnet-b<span class="w"> </span>--remote-vnet<span class="w"> </span>vnet-a<span class="w"> </span>--allow-vnet-access
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>peering<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--vnet-name<span class="w"> </span>vnet-a<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[].{nom:name, etat:peeringState}"</span><span class="w"> </span>-o<span class="w"> </span>table
+
+ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$WEBIP</span><span class="w"> </span><span class="s2">"ping -c 2 -W 2 </span><span class="nv">$BIP</span><span class="s2">"</span><span class="w">      </span><span class="c1"># succès</span>
+</code></pre></div>
+<p>Ajoutez un troisième réseau <code>vnet-c</code>, relié <strong>seulement</strong> à <code>vnet-b</code> :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vnet-c<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--address-prefixes<span class="w"> </span><span class="m">10</span>.42.0.0/16<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--subnet-name<span class="w"> </span>snet-c<span class="w"> </span>--subnet-prefixes<span class="w"> </span><span class="m">10</span>.42.1.0/24<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>peering<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>b-vers-c<span class="w"> </span>--vnet-name<span class="w"> </span>vnet-b<span class="w"> </span>--remote-vnet<span class="w"> </span>vnet-c<span class="w"> </span>--allow-vnet-access
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>peering<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>c-vers-b<span class="w"> </span>--vnet-name<span class="w"> </span>vnet-c<span class="w"> </span>--remote-vnet<span class="w"> </span>vnet-b<span class="w"> </span>--allow-vnet-access
+
+<span class="c1"># Les routes réellement appliquées à la carte réseau de vm-web</span>
+az<span class="w"> </span>network<span class="w"> </span>nic<span class="w"> </span>show-effective-route-table<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-webVMNic<span class="w"> </span>-o<span class="w"> </span>table
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>La table de routes de <code>vm-web</code> contient-elle <code>10.42.0.0/16</code> ? Que pouvez-vous en conclure ?</li>
+<li>Que faudrait-il pour que A joigne C ? Citez deux solutions (cours : hub &amp; spoke).</li>
+<li>Pourquoi n'aurait-on pas pu créer un peering entre <code>10.40.0.0/16</code> et un réseau <code>10.40.128.0/17</code> ?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>Non.</strong> La table contient <code>10.41.0.0/16</code> (type <code>VNetPeering</code>) mais pas <code>10.42.0.0/16</code>. A ne connaît que les réseaux auxquels il est <strong>directement</strong> appairé. Le peering n'est pas transitif : B ne relaie pas le trafic de A vers C.</li>
+<li><strong>Pour que A joigne C</strong> :<ul>
+<li>un <strong>peering direct</strong> A ↔ C (simple, mais le nombre de peerings grandit vite : maillage complet) ;</li>
+<li>un modèle <strong>hub &amp; spoke</strong> : B devient le hub et héberge un <strong>routeur</strong> (Azure Firewall ou appliance réseau virtuelle). Des <strong>routes définies par l'utilisateur</strong> (UDR) envoient le trafic de A vers C par ce routeur, avec l'option <em>autoriser le trafic transféré</em> sur les peerings ;</li>
+<li>ou <strong>Azure Virtual WAN</strong>, qui gère le hub et le routage.</li>
+</ul>
+</li>
+<li><strong>Le chevauchement.</strong> <code>10.40.128.0/17</code> est <strong>inclus</strong> dans <code>10.40.0.0/16</code>. Deux réseaux appairés doivent avoir des plages <strong>disjointes</strong> : sinon, une adresse comme <code>10.40.200.5</code> existerait des deux côtés, et le routage serait ambigu. Azure refuse donc le peering.</li>
+</ol>
+</details>
+<h2 id="4-authentifier-autoriser-encadrer-30-min">4. Authentifier, autoriser, encadrer (30 min)<a class="headerlink" href="#4-authentifier-autoriser-encadrer-30-min" title="Permanent link">&para;</a></h2>
+<h3 id="41-vos-droits">4.1 Vos droits<a class="headerlink" href="#41-vos-droits" title="Permanent link">&para;</a></h3>
+<p>Au portail : <strong>groupe de ressources › Contrôle d'accès (IAM) › Vérifier l'accès › Afficher mon accès</strong>. Notez votre rôle et son étendue.</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>role<span class="w"> </span>assignment<span class="w"> </span>list<span class="w"> </span>--assignee<span class="w"> </span><span class="k">$(</span>az<span class="w"> </span>ad<span class="w"> </span>signed-in-user<span class="w"> </span>show<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="w"> </span>--all<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"[].{role:roleDefinitionName, portee:scope}"</span><span class="w"> </span>-o<span class="w"> </span>table
+</code></pre></div>
+<p>Vous êtes <em>Owner</em> de l'abonnement : vous avez <strong>tous</strong> les droits, y compris celui d'en donner. Une VM, elle, n'a aucun droit tant qu'on ne lui en attribue pas.</p>
+<h3 id="42-une-identite-managee-sans-droits">4.2 Une identité managée… sans droits<a class="headerlink" href="#42-une-identite-managee-sans-droits" title="Permanent link">&para;</a></h3>
+<p>Donnez une <strong>identité managée</strong> à <code>vm-web</code>. C'est une identité Entra ID propre à la VM, sans mot de passe à gérer :</p>
+<div class="highlight"><pre><span></span><code><span class="nv">PID</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>vm<span class="w"> </span>identity<span class="w"> </span>assign<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-web<span class="w"> </span>--query<span class="w"> </span>systemAssignedIdentity<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$PID</span>
+<span class="nv">RGID</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>group<span class="w"> </span>show<span class="w"> </span>-n<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+</code></pre></div>
+<p>Sur la VM, l'identité obtient un <strong>jeton</strong> auprès du service de métadonnées (IMDS), puis appelle l'API Azure :</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-i<span class="w"> </span><span class="nv">$SSH_KEY</span><span class="w"> </span>azureuser@<span class="nv">$WEBIP</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nv">TOKEN</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span>Metadata:true<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&amp;resource=https://management.azure.com/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sys,json;print(json.load(sys.stdin)['access_token'])"</span><span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">TOKEN</span><span class="p">:</span><span class="nv">0</span><span class="p">:</span><span class="nv">40</span><span class="si">}</span>…
+
+<span class="c1"># Décoder la partie centrale du jeton (JWT)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$TOKEN</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d.<span class="w"> </span>-f2<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'_-'</span><span class="w"> </span><span class="s1">'/+'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">25</span>
+
+<span class="nv">SUB</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span>Metadata:true<span class="w"> </span><span class="s2">"http://169.254.169.254/metadata/instance/compute/subscriptionId?api-version=2021-02-01&amp;format=text"</span><span class="k">)</span>
+<span class="nv">RGN</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span>Metadata:true<span class="w"> </span><span class="s2">"http://169.254.169.254/metadata/instance/compute/resourceGroupName?api-version=2021-02-01&amp;format=text"</span><span class="k">)</span>
+<span class="nv">URL</span><span class="o">=</span><span class="s2">"https://management.azure.com/subscriptions/</span><span class="nv">$SUB</span><span class="s2">/resourceGroups/</span><span class="nv">$RGN</span><span class="s2">?api-version=2021-04-01"</span>
+
+<span class="c1"># Appel SANS jeton</span>
+curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$URL</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+
+<span class="c1"># Appel AVEC le jeton</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$URL</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+</code></pre></div>
+<p>Restez connecté à la VM.</p>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Que répond l'API à l'appel <strong>sans</strong> jeton ? Quel mécanisme a refusé : authentification ou autorisation ?</li>
+<li>L'identité de la VM est-elle <strong>authentifiée</strong> ? Qu'est-ce qui le prouve ?</li>
+<li>Est-elle <strong>autorisée</strong> ? Quel code et quel message renvoie l'API à l'appel avec jeton ?</li>
+</ol>
+</div>
+<p>Dans un <strong>autre terminal</strong>, sur votre poste (<code>source scripts/env.sh</code>, puis redéfinissez <code>PID</code> et <code>RGID</code> comme ci-dessus), attribuez à l'identité le rôle <em>Reader</em> sur votre groupe :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>role<span class="w"> </span>assignment<span class="w"> </span>create<span class="w"> </span>--assignee-object-id<span class="w"> </span><span class="nv">$PID</span><span class="w"> </span>--assignee-principal-type<span class="w"> </span>ServicePrincipal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--role<span class="w"> </span>Reader<span class="w"> </span>--scope<span class="w"> </span><span class="nv">$RGID</span>
+</code></pre></div>
+<p>Attendez 2 à 5 minutes (propagation du RBAC), puis, <strong>sur la VM</strong>, redemandez un jeton (la commande <code>TOKEN=…</code>) et refaites l'appel avec jeton. Quittez ensuite la VM (<code>exit</code>).</p>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Que renvoie maintenant l'API ? Qu'est-ce qui a changé : l'identité ou ses droits ?</li>
+<li>Vous avez pu attribuer ce rôle parce que vous êtes <em>Owner</em>. Un utilisateur <em>Contributor</em> l'aurait-il pu ? Cherchez <code>Microsoft.Authorization</code> dans les exclusions du rôle : <code>az role definition list --name Contributor --query "[0].permissions[0].notActions"</code>.</li>
+<li>Quel est l'intérêt d'une identité managée par rapport à une clé ou un mot de passe stocké sur la VM ?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>Sans jeton</strong> : <code>401</code> et le code <code>AuthenticationFailed</code>, car l'en-tête <code>Authorization</code> est absent. C'est l'<strong>authentification</strong> qui refuse : Azure ne sait pas qui appelle.</li>
+<li><strong>Authentifiée, oui</strong> : l'IMDS a délivré un jeton signé par Entra ID. Le champ <code>oid</code> du jeton décodé est l'identifiant de l'identité (<code>$PID</code>).</li>
+<li><strong>Autorisée, non</strong> : <code>403</code> et le code <code>AuthorizationFailed</code>. Azure sait qui appelle, mais cette identité n'a aucun rôle sur le groupe.</li>
+<li><strong>Avec le rôle Reader</strong> : l'API renvoie la description du groupe. L'identité n'a pas changé, seuls ses <strong>droits</strong> ont changé. Le RBAC est évalué à chaque appel, d'où le délai de propagation.</li>
+<li><strong>Non.</strong> <em>Contributor</em> exclut <code>Microsoft.Authorization/*/Write</code> : il ne peut ni attribuer de rôle, ni poser de policy. Il faut <em>Owner</em>, <em>User Access Administrator</em> ou <em>Role Based Access Control Administrator</em>.</li>
+<li><strong>Aucun secret à stocker</strong> : pas de clé sur le disque, rien à faire tourner, rien à faire fuiter. Le jeton est de courte durée, et l'identité disparaît avec la VM.</li>
+</ol>
+</details>
+<h3 id="43-les-garde-fous-policy">4.3 Les garde-fous (Policy)<a class="headerlink" href="#43-les-garde-fous-policy" title="Permanent link">&para;</a></h3>
+<p>Au TD 1, vous avez limité les <strong>régions</strong>. Limitez maintenant les <strong>tailles de VM</strong> du groupe aux deux tailles choisies par l'audit, avec la policy intégrée <strong>Allowed virtual machine size SKUs</strong> :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>policy<span class="w"> </span>assignment<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>tailles-infal200<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--display-name<span class="w"> </span><span class="s2">"INFAL200 · tailles de VM autorisées"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scope<span class="w"> </span><span class="nv">$RGID</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--policy<span class="w"> </span>cccc23c7-8427-4f53-ad12-b6a63eb452b3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--params<span class="w"> </span><span class="s2">"{\"listOfAllowedSKUs\": {\"value\": [\"</span><span class="nv">$VM_SIZE</span><span class="s2">\", \"</span><span class="nv">$VM_SIZE_MEM</span><span class="s2">\"]}}"</span>
+
+az<span class="w"> </span>policy<span class="w"> </span>assignment<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--disable-scope-strict-match<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"[].{nom:displayName, portee:scope}"</span><span class="w"> </span>-o<span class="w"> </span>table
+</code></pre></div>
+<p>Attendez 5 minutes, puis essayez une taille non autorisée :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>vm<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-interdite<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--image<span class="w"> </span>Ubuntu2404<span class="w"> </span>--size<span class="w"> </span>Standard_D2s_v5<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-username<span class="w"> </span>azureuser<span class="w"> </span>--ssh-key-values<span class="w"> </span><span class="nv">$SSH_KEY</span>.pub<span class="w"> </span>--nsg-rule<span class="w"> </span>NONE<span class="w"> </span>--public-ip-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">04</span>
+</code></pre></div>
+<p>Si la VM est créée, la policy n'est pas encore active : supprimez-la (<code>az vm delete -g $RG -n vm-interdite --yes</code>) et réessayez quelques minutes plus tard. Une erreur de <strong>quota</strong> (<code>QuotaExceeded</code>) ou de disponibilité (<code>SkuNotAvailable</code>) signifie la même chose : Azure vérifie la policy <strong>avant</strong> le quota. Une policy active refuse donc toujours en premier.</p>
+<div class="admonition tip">
+<p class="admonition-title">Gardez cette policy toute la semaine</p>
+<p>Elle vous empêche de créer par erreur une VM chère : un vrai garde-fou FinOps.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Synthèse</p>
+<p>Remplissez le tableau avec les refus obtenus aujourd'hui (et au TD 1) :</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Code d'erreur</th>
+<th>Mécanisme (authentification, RBAC, Policy)</th>
+<th>Qui peut lever le blocage ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Appel API sans jeton</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Appel API de la VM sans rôle</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>VM D2s_v5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Région northeurope (TD 1)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Code d'erreur</th>
+<th>Mécanisme</th>
+<th>Qui peut lever le blocage ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Appel API sans jeton</td>
+<td><code>AuthenticationFailed</code> (401)</td>
+<td>Authentification</td>
+<td>L'appelant, en présentant un jeton valide</td>
+</tr>
+<tr>
+<td>Appel API de la VM sans rôle</td>
+<td><code>AuthorizationFailed</code> (403)</td>
+<td>RBAC</td>
+<td>Un <em>Owner</em> (ou <em>User Access Administrator</em>), en attribuant un rôle</td>
+</tr>
+<tr>
+<td>VM D2s_v5</td>
+<td><code>RequestDisallowedByPolicy</code> (dans une erreur <code>InvalidTemplateDeployment</code>, car <code>az vm create</code> passe par un déploiement)</td>
+<td>Policy</td>
+<td>Un <em>Owner</em>, en modifiant ou supprimant l'attribution <code>tailles-infal200</code></td>
+</tr>
+<tr>
+<td>Région northeurope (TD 1)</td>
+<td><code>RequestDisallowedByPolicy</code></td>
+<td>Policy</td>
+<td>Un <em>Owner</em> (votre policy) ou Microsoft (policy de l'offre)</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="nettoyage">Nettoyage<a class="headerlink" href="#nettoyage" title="Permanent link">&para;</a></h2>
+<p>Supprimez l'attribution de rôle, puis les ressources. Les deux policies restent en place.</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>role<span class="w"> </span>assignment<span class="w"> </span>delete<span class="w"> </span>--assignee<span class="w"> </span><span class="nv">$PID</span><span class="w"> </span>--role<span class="w"> </span>Reader<span class="w"> </span>--scope<span class="w"> </span><span class="nv">$RGID</span>
+bash<span class="w"> </span>scripts/nettoyage.sh
+</code></pre></div>
+<h2 id="ce-quil-faut-retenir">Ce qu'il faut retenir<a class="headerlink" href="#ce-quil-faut-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Les règles NSG par défaut <strong>autorisent tout le trafic interne</strong> du VNet : il faut refuser explicitement.</li>
+<li>Les <strong>ASG</strong> expriment la sécurité par rôle ; le <strong>peering</strong> n'est <strong>pas transitif</strong>.</li>
+<li>Une identité peut être <strong>authentifiée</strong> sans être <strong>autorisée</strong> ; RBAC dit <strong>qui</strong> peut faire quoi, Policy dit <strong>ce qui</strong> est permis.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

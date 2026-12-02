@@ -1,0 +1,1452 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Expertise des infrastructures virtuelles et cloud — TD sur Azure">
+      
+      
+      
+      
+        <link rel="prev" href="../td07-logirest/">
+      
+      
+        <link rel="next" href="../td09-quiz/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>TD 8 · FinOps - INFAL200 · Travaux dirigés</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#td-8-analyser-sa-propre-facture" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-header__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            INFAL200 · Travaux dirigés
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TD 8 · FinOps
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-nav__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    INFAL200 · Travaux dirigés
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td00-compte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 0 · Prendre son compte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td01-consoles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 1 · Consoles et organisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td02-vm-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 2 · VM et Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td03-elasticite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 3 · Élasticité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td04-reseau-iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 4 · Réseau et accès
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td05-donnees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 5 · Données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td06-supervision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 6 · Supervision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td07-logirest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 7 · Étude de cas Logirest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 5
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 5
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 8 · FinOps
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 8 · FinOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-ou-est-passe-votre-credit-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Où est passé votre crédit ? (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-comprendre-une-ligne-de-facture-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Comprendre une ligne de facture (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-le-budget-et-les-alertes-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Le budget et les alertes (10 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-chasser-le-gaspillage-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Chasser le gaspillage (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-chiffrer-des-leviers-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Chiffrer des leviers (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td09-quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 9 · Quiz de certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Annexes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/aide-memoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire Azure CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/depannage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-ou-est-passe-votre-credit-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Où est passé votre crédit ? (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-comprendre-une-ligne-de-facture-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Comprendre une ligne de facture (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-le-budget-et-les-alertes-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Le budget et les alertes (10 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-chasser-le-gaspillage-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Chasser le gaspillage (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-chiffrer-des-leviers-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Chiffrer des leviers (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="td-8-analyser-sa-propre-facture">TD 8 · Analyser sa propre facture<a class="headerlink" href="#td-8-analyser-sa-propre-facture" title="Permanent link">&para;</a></h1>
+<p><strong>Durée</strong> : 1 h 30 · <strong>Coût</strong> : 0 € · <strong>Cours</strong> : partie 9 (FinOps)</p>
+<h2 id="objectifs">Objectifs<a class="headerlink" href="#objectifs" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Lire la consommation de la semaine dans <strong>Cost Management</strong>.</li>
+<li>Relier les coûts aux ressources et aux décisions prises pendant les TD.</li>
+<li>Repérer les gaspillages et chiffrer des leviers d'optimisation.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Si l'analyse des coûts est vide</p>
+<p>Sur les offres sponsorisées comme Azure for Students, l'<strong>analyse des coûts</strong> peut être limitée (vue partielle, délai plus long). Si elle n'affiche rien, comparez le crédit restant noté au TD 0 avec celui d'aujourd'hui (<strong>Abonnements › Azure for Students › Vue d'ensemble</strong>), et appuyez-vous sur le recalcul de la partie 2.</p>
+</div>
+<h2 id="1-ou-est-passe-votre-credit-25-min">1. Où est passé votre crédit ? (25 min)<a class="headerlink" href="#1-ou-est-passe-votre-credit-25-min" title="Permanent link">&para;</a></h2>
+<p>Au portail : <strong>votre groupe de ressources › Gestion des coûts › Analyse des coûts</strong>.</p>
+<ol>
+<li>Période : <strong>depuis le début du module</strong>. Affichage : <strong>Coût quotidien</strong>.</li>
+<li>Regroupez par <strong>Nom du service</strong>, puis par <strong>Ressource</strong>, puis par la balise <strong>td</strong>.</li>
+<li>Exportez la vue en CSV (bouton <em>Télécharger</em>).</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Délai</p>
+<p>Les coûts apparaissent avec <strong>8 à 24 heures</strong> de retard. Les ressources du jour ne sont pas encore visibles. C'est pourquoi un budget ne peut pas vous prévenir en temps réel.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Quel jour avez-vous le plus consommé ? Quel TD ?</li>
+<li>Quels sont les trois <strong>services</strong> les plus coûteux ? Vous y attendiez-vous ?</li>
+<li>Quelle part de vos coûts porte un tag <code>td</code> ? Pourquoi pas 100 % ? (Pensez aux ressources créées sans <code>--tags</code>, aux disques et IP créés automatiquement.)</li>
+</ol>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<ol>
+<li><strong>Le jour et le TD les plus coûteux.</strong> Ce sont souvent le TD 3 (VM Scale Set, NAT Gateway, Load Balancer) ou le TD 6 (deux VM, dont une plus grosse, et Log Analytics). Une ressource <strong>oubliée</strong> peut tout changer : une seule VM laissée allumée la nuit dépasse un TD entier.</li>
+<li><strong>Les trois services les plus coûteux.</strong> En général : <em>Virtual Machines</em> (calcul), <em>Virtual Network</em> ou <em>Bandwidth</em> (IP publiques, NAT Gateway) et <em>Storage</em> (disques managés). Les IP publiques et les disques surprennent souvent : ils sont facturés à l'heure, même VM arrêtée.</li>
+<li>
+<ul>
+<li>une ressource créée sans <code>--tags</code> ;</li>
+<li>une ressource créée automatiquement qui n'hérite pas toujours du tag (disque de l'OS, ressources d'un groupe géré comme celui de Container Apps) ;</li>
+<li>un coût sans ressource taguable : transfert de données, support, réseau partagé ;</li>
+<li>le tag ajouté <strong>après</strong> les premières heures de consommation, qui ne s'applique pas rétroactivement.</li>
+</ul>
+<p><strong>La part taguée est inférieure à 100 %</strong>, pour plusieurs raisons :</p>
+<p>D'où l'intérêt d'une policy <em>Require a tag</em> ou <em>Inherit a tag from the resource group</em>.</p>
+</li>
+</ol>
+</details>
+<h2 id="2-comprendre-une-ligne-de-facture-15-min">2. Comprendre une ligne de facture (15 min)<a class="headerlink" href="#2-comprendre-une-ligne-de-facture-15-min" title="Permanent link">&para;</a></h2>
+<p>Choisissez la ressource la plus chère et retrouvez dans le <strong>journal d'activité</strong> quand elle a été créée et supprimée :</p>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>scripts/env.sh
+az<span class="w"> </span>monitor<span class="w"> </span>activity-log<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--offset<span class="w"> </span>7d<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"[?contains(operationName.value,'write') || contains(operationName.value,'delete')].{heure:eventTimestamp, operation:operationName.value, ressource:resourceId}"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>table<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-E<span class="w"> </span><span class="s2">"natGateways|publicIPAddresses|virtualMachines|servers/databases"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Question</p>
+<p>Recalculez son coût : durée de vie × prix horaire (calculatrice ou API de tarification du TD 3). Retrouvez-vous le montant de Cost Management ?</p>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<p>Exemple : une VM <code>F1als_v7</code> vivant 1 h 40 coûte 1,67 h × 0,065 € ≈ 0,11 €. Ajoutez son disque et son IP publique, facturés sur la même durée.</p>
+<p>Les écarts avec Cost Management sont normaux :</p>
+<ul>
+<li>la facturation se fait à la <strong>seconde</strong> pour une VM, mais à l'<strong>heure entamée</strong> pour d'autres ressources ;</li>
+<li>le prix affiché est en dollars et converti, et le crédit Azure for Students est en dollars ;</li>
+<li>il manque les coûts annexes : disque, IP, transfert de données ;</li>
+<li>les données du jour ne sont pas encore remontées.</li>
+</ul>
+</details>
+<h2 id="3-le-budget-et-les-alertes-10-min">3. Le budget et les alertes (10 min)<a class="headerlink" href="#3-le-budget-et-les-alertes-10-min" title="Permanent link">&para;</a></h2>
+<p><strong>Gestion des coûts › Budgets</strong> : ouvrez le budget <code>budget-infal200</code> créé au TD 0. Si vous ne l'aviez pas créé, créez-le maintenant (TD 0, section 5).</p>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Quels sont le montant, la période et les seuils d'alerte ?</li>
+<li>Une alerte a-t-elle été envoyée cette semaine ? Pourquoi un budget Azure <strong>ne suffit pas</strong> à bloquer une dépense à temps ? Que faudrait-il ajouter pour arrêter automatiquement les VM au-delà d'un seuil ?</li>
+<li>Proposez une règle de budget pour une équipe de développement de 5 personnes (montant, seuils, destinataires, action automatique éventuelle).</li>
+</ol>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<ol>
+<li><strong>Le budget du TD 0</strong> : 10 €, mensuel, avec des alertes sur le coût réel à 50, 80 et 100 %.</li>
+<li>
+<ul>
+<li>il <strong>alerte</strong> sans arrêter aucune ressource ;</li>
+<li>les coûts remontent avec <strong>8 à 24 heures</strong> de retard, donc l'alerte arrive après la dépense.</li>
+</ul>
+<p><strong>Une alerte probablement pas envoyée.</strong> Avec 1 à 2 € consommés dans la semaine, le seuil de 50 % (5 €) n'est en principe pas atteint. Un budget ne bloque pas, pour deux raisons :</p>
+<p>Pour agir automatiquement, reliez le budget à un <strong>groupe d'actions</strong>, qui déclenche un runbook Azure Automation, une Logic App ou une Function. Ce code <strong>désalloue</strong> les VM du groupe, ou leur retire un tag. Pour prévenir plutôt que réagir, ajoutez l'<strong>arrêt automatique</strong> quotidien des VM et la policy <code>tailles-infal200</code>.</p>
+</li>
+<li>
+<p><strong>Une proposition pour une équipe de 5 développeurs :</strong></p>
+<ul>
+<li><strong>Montant</strong> : 300 € par mois sur le groupe de l'environnement de développement.</li>
+<li><strong>Alertes</strong> : à 50 % et 80 % du coût réel pour le chef d'équipe, à 100 % pour le responsable du budget, et sur le coût <strong>prévu</strong> à 100 %, pour être prévenu avant le dépassement.</li>
+<li><strong>Action automatique</strong> à 100 % : arrêt des VM de développement par runbook.</li>
+<li><strong>Compléments</strong> : arrêt automatique à 19 h et tags obligatoires par policy.</li>
+</ul>
+</li>
+</ol>
+</details>
+<h2 id="4-chasser-le-gaspillage-15-min">4. Chasser le gaspillage (15 min)<a class="headerlink" href="#4-chasser-le-gaspillage-15-min" title="Permanent link">&para;</a></h2>
+<p>Imaginez que votre groupe de ressources soit l'environnement de <strong>développement</strong> d'une équipe, laissé en l'état après chaque TD. Remplissez le tableau :</p>
+<table>
+<thead>
+<tr>
+<th>Gaspillage typique</th>
+<th>Où l'avez-vous rencontré cette semaine ?</th>
+<th>Comment le détecter</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VM allumée hors heures de travail</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Disque non rattaché</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>IP publique non utilisée</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NAT Gateway oubliée</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>VM surdimensionnée</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Journaux trop verbeux</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Requêtes utiles (à lancer sur un groupe non vide) :</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Disques non rattachés</span>
+az<span class="w"> </span>disk<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--query<span class="w"> </span><span class="s2">"[?diskState=='Unattached'].{disque:name, Go:diskSizeGb}"</span><span class="w"> </span>-o<span class="w"> </span>table
+<span class="c1"># IP publiques non associées</span>
+az<span class="w"> </span>network<span class="w"> </span>public-ip<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--query<span class="w"> </span><span class="s2">"[?ipConfiguration==null].name"</span><span class="w"> </span>-o<span class="w"> </span>tsv
+<span class="c1"># VM et leur état</span>
+az<span class="w"> </span>vm<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-d<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[].{vm:name, taille:hardwareProfile.vmSize, etat:powerState}"</span><span class="w"> </span>-o<span class="w"> </span>table
+</code></pre></div>
+<p><strong>Recommandations Advisor</strong> : au portail, <strong>Advisor › Coût</strong>. Que proposerait-il pour une VM <code>D2als_v7</code> utilisée à 5 % pendant 7 jours ?</p>
+<h2 id="5-chiffrer-des-leviers-25-min">5. Chiffrer des leviers (25 min)<a class="headerlink" href="#5-chiffrer-des-leviers-25-min" title="Permanent link">&para;</a></h2>
+<p>Reprenez le tableau du TD 1 (2 VM <code>D2als_v7</code>, Load Balancer, Blob 100 Go, Azure SQL Basic) <strong>ou</strong> l'architecture du portail Logirest du TD 7.</p>
+<p>Avec la calculatrice, chiffrez :</p>
+<ol>
+<li><strong>À la demande</strong>, 24 h sur 24.</li>
+<li><strong>Extinction programmée</strong> : VM allumées 10 h par jour, 5 jours sur 7 (fonction <em>Arrêt automatique</em> des VM ou automatisation).</li>
+<li><strong>Réservation 1 an</strong> puis <strong>3 ans</strong> des VM.</li>
+<li><strong>Savings plan</strong> 1 an.</li>
+<li><strong>Stockage</strong> : 80 % des données en Cool.</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">À rendre</p>
+<p>Trois <strong>recommandations chiffrées</strong>, chacune avec : le levier, l'économie mensuelle estimée, le risque ou la contrainte, et l'<strong>ordre</strong> dans lequel vous les appliqueriez. Justifiez l'ordre avec le cycle <em>Informer → Optimiser → Opérer</em>.</p>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<p>Exemple sur l'architecture du TD 1 (≈ 155 € par mois à la demande) :</p>
+<table>
+<thead>
+<tr>
+<th>Ordre</th>
+<th>Levier</th>
+<th>Économie mensuelle</th>
+<th>Risque ou contrainte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Supprimer le gaspillage</strong> : disques non rattachés, IP inutilisées, VM oubliées</td>
+<td>Variable, immédiate</td>
+<td>Aucun, si l'on vérifie avant de supprimer</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Extinction programmée</strong> des VM de développement (10 h × 5 j)</td>
+<td>≈ 85 €</td>
+<td>Les VM sont indisponibles la nuit ; prévoir le redémarrage</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Réservation 1 an</strong> (ou savings plan) des VM qui tournent 24 h sur 24 en production</td>
+<td>≈ 45 €</td>
+<td>Engagement d'un an, payé même si la VM est arrêtée ou supprimée</td>
+</tr>
+</tbody>
+</table>
+<p>L'ordre suit le cycle <em>Informer → Optimiser → Opérer</em> :</p>
+<ul>
+<li>d'abord <strong>mesurer</strong> (tags, analyse des coûts) ;</li>
+<li>puis <strong>supprimer</strong> et <strong>ajuster</strong> (extinction, taille adaptée), sans engagement ni risque ;</li>
+<li>enfin <strong>s'engager</strong> (réservation, savings plan) sur la consommation stable qui reste.</li>
+</ul>
+<p>Réserver avant d'ajuster, c'est payer pendant un an pour une VM peut-être surdimensionnée.</p>
+</details>
+<h2 id="ce-quil-faut-retenir">Ce qu'il faut retenir<a class="headerlink" href="#ce-quil-faut-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Sans <strong>tags</strong>, impossible d'attribuer les coûts ; sans attribution, personne n'est responsable.</li>
+<li>Les coûts remontent avec <strong>retard</strong> : un budget alerte, il ne bloque pas.</li>
+<li>Ordre des leviers : <strong>supprimer</strong> le gaspillage, <strong>ajuster</strong> l'usage, puis <strong>s'engager</strong>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

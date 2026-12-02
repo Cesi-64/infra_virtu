@@ -1,0 +1,1565 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Expertise des infrastructures virtuelles et cloud — TD sur Azure">
+      
+      
+      
+      
+        <link rel="prev" href="../td02-vm-docker/">
+      
+      
+        <link rel="next" href="../td04-reseau-iam/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>TD 3 · Élasticité - INFAL200 · Travaux dirigés</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#td-3-rendre-une-application-elastique" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-header__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            INFAL200 · Travaux dirigés
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TD 3 · Élasticité
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="INFAL200 · Travaux dirigés" class="md-nav__button md-logo" aria-label="INFAL200 · Travaux dirigés" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    INFAL200 · Travaux dirigés
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td00-compte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 0 · Prendre son compte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td01-consoles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 1 · Consoles et organisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td02-vm-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 2 · VM et Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 3 · Élasticité
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 3 · Élasticité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-le-reseau-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Le réseau (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-le-vm-scale-set-et-son-load-balancer-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Le VM Scale Set et son Load Balancer (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-lauto-scaling-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. L'auto-scaling (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-mettre-sous-charge-et-observer-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Mettre sous charge et observer (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-une-instance-spot-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Une instance Spot (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-serverless-un-conteneur-qui-descend-a-zero-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Serverless : un conteneur qui descend à zéro (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td04-reseau-iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 4 · Réseau et accès
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td05-donnees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 5 · Données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td06-supervision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 6 · Supervision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td07-logirest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 7 · Étude de cas Logirest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 5
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 5
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td08-finops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 8 · FinOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../td09-quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TD 9 · Quiz de certification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Annexes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/aide-memoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aide-mémoire Azure CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/depannage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-le-reseau-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Le réseau (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-le-vm-scale-set-et-son-load-balancer-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Le VM Scale Set et son Load Balancer (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-lauto-scaling-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. L'auto-scaling (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-mettre-sous-charge-et-observer-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Mettre sous charge et observer (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-une-instance-spot-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Une instance Spot (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-serverless-un-conteneur-qui-descend-a-zero-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Serverless : un conteneur qui descend à zéro (20 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="td-3-rendre-une-application-elastique">TD 3 · Rendre une application élastique<a class="headerlink" href="#td-3-rendre-une-application-elastique" title="Permanent link">&para;</a></h1>
+<p><strong>Durée</strong> : 2 h · <strong>Coût</strong> : 0,35 à 0,50 € · <strong>Cours</strong> : partie 3 (auto-scaling, répartiteur, Spot, serverless)</p>
+<h2 id="objectifs">Objectifs<a class="headerlink" href="#objectifs" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Déployer un <strong>VM Scale Set</strong> derrière un <strong>Load Balancer</strong>.</li>
+<li>Configurer l'<strong>auto-scaling</strong> et l'observer sous charge.</li>
+<li>Comprendre les limites des instances <strong>Spot</strong>.</li>
+<li>Comparer avec un service <strong>serverless</strong> qui descend à zéro.</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    U[Votre navigateur] --&gt;|HTTP 80| LB[Load Balancer Standard&lt;br/&gt;sonde HTTP]
+    LB --&gt; I1[Instance 1]
+    LB --&gt; I2[Instance 2]
+    LB -.-&gt; I3[Instance 3&lt;br/&gt;ajoutée par l'autoscale]
+    I1 &amp; I2 &amp; I3 --&gt;|apt, mises à jour| NAT[NAT Gateway] --&gt; Internet</code></pre>
+<div class="admonition info">
+<p class="admonition-title">Pourquoi une NAT Gateway ?</p>
+<p>Depuis le 31 mars 2026, les nouveaux sous-réseaux Azure sont <strong>privés par défaut</strong> : une instance sans IP publique ne sort plus sur Internet. Or cloud-init doit télécharger nginx. On donne donc au sous-réseau une sortie <strong>explicite</strong> : la NAT Gateway (coût de l'ordre de 0,05 € par heure, IP comprise).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Quota de vCPU</p>
+<p>Le quota de vCPU de l'offre Azure for Students est faible (<code>bash scripts/audit.sh</code>, section 6). Le scale set est limité à 3 instances de taille <code>$VM_SIZE</code> (<code>--max-count 3</code>) : ne montez pas plus haut, et supprimez les VM des TD précédents avant de commencer. En cas de <code>QuotaExceeded</code>, voir l'annexe Dépannage.</p>
+</div>
+<h2 id="1-le-reseau-15-min">1. Le réseau (15 min)<a class="headerlink" href="#1-le-reseau-15-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>scripts/env.sh
+
+<span class="c1"># VNet et sous-réseau</span>
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vnet-td03<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--address-prefixes<span class="w"> </span><span class="m">10</span>.30.0.0/16<span class="w"> </span>--subnet-name<span class="w"> </span>snet-web<span class="w"> </span>--subnet-prefixes<span class="w"> </span><span class="m">10</span>.30.1.0/24<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">03</span>
+
+<span class="c1"># NSG du sous-réseau : HTTP depuis votre IP (la sonde du Load Balancer est autorisée par une règle par défaut)</span>
+az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>nsg-td03<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">03</span>
+az<span class="w"> </span>network<span class="w"> </span>nsg<span class="w"> </span>rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--nsg-name<span class="w"> </span>nsg-td03<span class="w"> </span>-n<span class="w"> </span>http-mon-ip<span class="w"> </span>--priority<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--access<span class="w"> </span>Allow<span class="w"> </span>--protocol<span class="w"> </span>Tcp<span class="w"> </span>--direction<span class="w"> </span>Inbound<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source-address-prefixes<span class="w"> </span><span class="nv">$MYIP</span>/32<span class="w"> </span>--destination-port-ranges<span class="w"> </span><span class="m">80</span>
+
+<span class="c1"># Sortie Internet explicite</span>
+az<span class="w"> </span>network<span class="w"> </span>public-ip<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>pip-nat-td03<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--sku<span class="w"> </span>Standard<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">03</span>
+az<span class="w"> </span>network<span class="w"> </span>nat<span class="w"> </span>gateway<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>nat-td03<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--public-ip-addresses<span class="w"> </span>pip-nat-td03<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">03</span>
+
+az<span class="w"> </span>network<span class="w"> </span>vnet<span class="w"> </span>subnet<span class="w"> </span>update<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--vnet-name<span class="w"> </span>vnet-td03<span class="w"> </span>-n<span class="w"> </span>snet-web<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--network-security-group<span class="w"> </span>nsg-td03<span class="w"> </span>--nat-gateway<span class="w"> </span>nat-td03
+</code></pre></div>
+<h2 id="2-le-vm-scale-set-et-son-load-balancer-20-min">2. Le VM Scale Set et son Load Balancer (20 min)<a class="headerlink" href="#2-le-vm-scale-set-et-son-load-balancer-20-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>vmss<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vmss-td03<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--orchestration-mode<span class="w"> </span>Uniform<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image<span class="w"> </span>Ubuntu2404<span class="w"> </span>--vm-sku<span class="w"> </span><span class="nv">$VM_SIZE</span><span class="w"> </span>--instance-count<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--vnet-name<span class="w"> </span>vnet-td03<span class="w"> </span>--subnet<span class="w"> </span>snet-web<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--lb<span class="w"> </span>lb-td03<span class="w"> </span>--backend-pool-name<span class="w"> </span>bepool-td03<span class="w"> </span>--public-ip-address<span class="w"> </span>pip-lb-td03<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--upgrade-policy-mode<span class="w"> </span>Automatic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-username<span class="w"> </span>azureuser<span class="w"> </span>--ssh-key-values<span class="w"> </span><span class="nv">$SSH_KEY</span>.pub<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--custom-data<span class="w"> </span>td03/cloud-init-web.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">03</span>
+</code></pre></div>
+<p>Le Load Balancer est créé, mais il ne sait pas encore quoi répartir. On ajoute une <strong>sonde de santé</strong> et une <strong>règle</strong> HTTP :</p>
+<div class="highlight"><pre><span></span><code><span class="nv">FE</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>network<span class="w"> </span>lb<span class="w"> </span>frontend-ip<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--lb-name<span class="w"> </span>lb-td03<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[0].name"</span><span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+
+az<span class="w"> </span>network<span class="w"> </span>lb<span class="w"> </span>probe<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--lb-name<span class="w"> </span>lb-td03<span class="w"> </span>-n<span class="w"> </span>sonde-http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--protocol<span class="w"> </span>Http<span class="w"> </span>--port<span class="w"> </span><span class="m">80</span><span class="w"> </span>--path<span class="w"> </span>/
+
+az<span class="w"> </span>network<span class="w"> </span>lb<span class="w"> </span>rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--lb-name<span class="w"> </span>lb-td03<span class="w"> </span>-n<span class="w"> </span>regle-http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--protocol<span class="w"> </span>Tcp<span class="w"> </span>--frontend-port<span class="w"> </span><span class="m">80</span><span class="w"> </span>--backend-port<span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--frontend-ip-name<span class="w"> </span><span class="nv">$FE</span><span class="w"> </span>--backend-pool-name<span class="w"> </span>bepool-td03<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--probe-name<span class="w"> </span>sonde-http<span class="w"> </span>--disable-outbound-snat<span class="w"> </span><span class="nb">true</span>
+</code></pre></div>
+<p>Testez (attendez 2 à 3 minutes que cloud-init installe nginx) :</p>
+<div class="highlight"><pre><span></span><code><span class="nv">LBIP</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>network<span class="w"> </span>public-ip<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>pip-lb-td03<span class="w"> </span>--query<span class="w"> </span>ipAddress<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+<span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>http://<span class="nv">$LBIP</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s2">"Instance [^&lt;]*"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Les réponses alternent-elles entre les instances ? Pourquoi pas parfaitement ? (Indice : répartition par hachage de la connexion.)</li>
+<li>Pourquoi les instances n'ont-elles <strong>pas</strong> d'IP publique ? Comment sortent-elles sur Internet ?</li>
+<li>Arrêtez nginx sur une instance (<code>az vmss run-command invoke -g $RG -n vmss-td03 --instance-id 0 --command-id RunShellScript --scripts "systemctl stop nginx"</code>). Que fait le Load Balancer au bout de quelques secondes ? Relancez nginx ensuite.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>Une alternance imparfaite.</strong> Le Load Balancer n'alterne pas à tour de rôle. Il choisit l'instance par un <strong>hachage</strong> de la connexion : IP et port source, IP et port de destination, protocole. Chaque <code>curl</code> ouvre une nouvelle connexion avec un nouveau port source, donc le résultat du hachage change à chaque fois. Sur 10 requêtes, la répartition est donc irrégulière. Un navigateur, lui, garde sa connexion ouverte et reste souvent sur la même instance.</li>
+<li><strong>Pas d'IP publique.</strong> Les instances ne sont joignables que par l'IP du Load Balancer : la surface d'attaque est plus petite, et on n'a qu'une seule adresse à protéger. Pour sortir sur Internet (apt, cloud-init), elles passent par la <strong>NAT Gateway</strong> du sous-réseau. L'option <code>--disable-outbound-snat true</code> de la règle empêche le Load Balancer de servir lui-même de sortie.</li>
+<li><strong>nginx arrêté.</strong> La sonde <code>sonde-http</code> n'obtient plus de réponse sur le port 80. Après quelques échecs consécutifs, l'instance est retirée de la répartition et toutes les réponses viennent de l'autre instance. La VM, elle, reste « en cours d'exécution » : le Load Balancer ne la répare pas, il l'écarte. Quand nginx redémarre, la sonde réussit de nouveau et l'instance reçoit à nouveau du trafic.</li>
+</ol>
+</details>
+<h2 id="3-lauto-scaling-15-min">3. L'auto-scaling (15 min)<a class="headerlink" href="#3-lauto-scaling-15-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>monitor<span class="w"> </span>autoscale<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>autoscale-td03<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--resource<span class="w"> </span>vmss-td03<span class="w"> </span>--resource-type<span class="w"> </span>Microsoft.Compute/virtualMachineScaleSets<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--min-count<span class="w"> </span><span class="m">1</span><span class="w"> </span>--max-count<span class="w"> </span><span class="m">3</span><span class="w"> </span>--count<span class="w"> </span><span class="m">2</span><span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">03</span>
+
+az<span class="w"> </span>monitor<span class="w"> </span>autoscale<span class="w"> </span>rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--autoscale-name<span class="w"> </span>autoscale-td03<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--condition<span class="w"> </span><span class="s2">"Percentage CPU &gt; 60 avg 5m"</span><span class="w"> </span>--scale<span class="w"> </span>out<span class="w"> </span><span class="m">1</span>
+
+az<span class="w"> </span>monitor<span class="w"> </span>autoscale<span class="w"> </span>rule<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--autoscale-name<span class="w"> </span>autoscale-td03<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--condition<span class="w"> </span><span class="s2">"Percentage CPU &lt; 25 avg 5m"</span><span class="w"> </span>--scale<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span>
+
+az<span class="w"> </span>monitor<span class="w"> </span>autoscale<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>autoscale-td03<span class="w"> </span>--query<span class="w"> </span><span class="s2">"profiles[0].rules[].{metrique:metricTrigger.metricName, operateur:metricTrigger.operator, seuil:metricTrigger.threshold, action:scaleAction.direction}"</span><span class="w"> </span>-o<span class="w"> </span>table
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Si la commande échoue avec <code>MissingSubscriptionRegistration</code></p>
+<p>Le fournisseur <code>Microsoft.Insights</code> n'est pas enregistré dans l'abonnement. Enregistrez-le (<code>az provider register -n Microsoft.Insights</code>), attendez quelques minutes que <code>az provider show -n Microsoft.Insights --query registrationState</code> donne <code>Registered</code>, puis relancez la commande.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Avant de lancer la charge</p>
+<p>Le maximum est fixé à 3 instances. Pourquoi est-ce important ici ? (Pensez au coût et au <strong>quota de vCPU</strong> vu au TD 0.)</p>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ul>
+<li><strong>Le coût.</strong> Sans plafond, une charge anormale (bug, boucle, attaque) ajouterait des VM sans limite, et la facture suivrait.</li>
+<li><strong>Le quota de vCPU.</strong> Trois instances représentent 3 fois les vCPU de <code>$VM_SIZE</code> (3 vCPU pour une <code>F1als_v7</code>, 6 pour une taille à 2 vCPU). Vérifiez avec la section 6 de l'audit que cela tient dans le quota de votre région. Au-delà, l'autoscale demanderait des VM que le quota refuse : l'échec apparaîtrait seulement dans l'historique de mise à l'échelle.</li>
+</ul>
+</details>
+<h2 id="4-mettre-sous-charge-et-observer-25-min">4. Mettre sous charge et observer (25 min)<a class="headerlink" href="#4-mettre-sous-charge-et-observer-25-min" title="Permanent link">&para;</a></h2>
+<p>Lancez une charge CPU de 15 minutes sur chaque instance :</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>ID<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>az<span class="w"> </span>vmss<span class="w"> </span>list-instances<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vmss-td03<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[].instanceId"</span><span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>az<span class="w"> </span>vmss<span class="w"> </span>run-command<span class="w"> </span>invoke<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vmss-td03<span class="w"> </span>--instance-id<span class="w"> </span><span class="nv">$ID</span><span class="w"> </span>--command-id<span class="w"> </span>RunShellScript<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--scripts<span class="w"> </span><span class="s2">"nohup stress-ng --cpu 0 --timeout 900s &gt;/dev/null 2&gt;&amp;1 &amp;"</span><span class="w"> </span>-o<span class="w"> </span>none
+<span class="k">done</span>
+</code></pre></div>
+<p>Observez, toutes les 2 minutes :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>vmss<span class="w"> </span>list-instances<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vmss-td03<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[].{id:instanceId, etat:provisioningState}"</span><span class="w"> </span>-o<span class="w"> </span>table
+az<span class="w"> </span>monitor<span class="w"> </span>activity-log<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>--offset<span class="w"> </span>30m<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"[?contains(operationName.value,'autoscale')].{heure:eventTimestamp, op:operationName.localizedValue, statut:status.value}"</span><span class="w"> </span>-o<span class="w"> </span>table
+</code></pre></div>
+<p>Au portail : <strong>VM Scale Set › Mise à l'échelle › Historique de l'exécution</strong>, et <strong>Métriques</strong> (Percentage CPU, moyenne, par instance).</p>
+<div class="admonition question">
+<p class="admonition-title">Compte rendu</p>
+<ol>
+<li>Au bout de combien de minutes la troisième instance est-elle apparue ? Expliquez ce délai (fenêtre de 5 minutes, création de la VM, cloud-init).</li>
+<li>La nouvelle instance reçoit-elle du trafic tout de suite ? Qu'est-ce qui le décide ?</li>
+<li>Après la fin de la charge, combien de temps avant le retour à 2, puis à 1 instance ?</li>
+<li>Votre taille (<code>echo $VM_SIZE</code>) est-elle à performance <strong>fixe</strong> (v7) ou à <strong>crédit CPU</strong> (série B, voir l'encadré du TD 2) ? Pourquoi un test de charge sur une VM à crédit CPU peut-il être trompeur ?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<ol>
+<li><strong>Le délai d'apparition.</strong> Comptez en général <strong>7 à 12 minutes</strong>, qui s'additionnent ainsi :<ul>
+<li>la règle porte sur une <strong>moyenne sur 5 minutes</strong> : il faut 5 minutes de CPU élevé avant qu'elle se déclenche ;</li>
+<li>les métriques arrivent avec un peu de retard, et l'autoscale ne les évalue qu'à intervalles réguliers ;</li>
+<li>la création de la VM prend une à deux minutes ;</li>
+<li>cloud-init installe ensuite nginx et stress-ng.</li>
+</ul>
+</li>
+<li><strong>Le trafic vers la nouvelle instance.</strong> Elle entre dans le pool du Load Balancer dès sa création, mais elle ne reçoit du trafic que lorsque la <strong>sonde de santé</strong> réussit, c'est-à-dire quand cloud-init a démarré nginx. Elle ne reçoit pas non plus la charge <code>stress-ng</code>, lancée seulement sur les instances existantes.</li>
+<li><strong>Le retour à 1 instance.</strong> La charge dure 900 s (15 min). Il faut ensuite 5 minutes de CPU sous 25 % pour retirer une instance. Puis la pause par défaut de 5 minutes (<em>cooldown</em>) s'applique avant l'action suivante. Comptez donc environ 5 à 10 minutes pour revenir à 2 instances, puis environ 5 minutes de plus pour revenir à 1, le minimum.</li>
+<li><strong>Le crédit CPU.</strong> Une VM de série B qui a épuisé ses crédits est bridée à sa <strong>performance de base</strong>, une fraction de son vCPU. <code>Percentage CPU</code> retombe alors vers cette valeur, alors que l'application est saturée. L'autoscale voit un CPU bas et peut même <strong>retirer</strong> une instance au pire moment. Le résultat dépend en plus du stock de crédits au départ du test. Le test mesure le bridage, pas le besoin réel. Avec une taille à performance fixe, 100 % de CPU signifie vraiment 100 % de la capacité achetée.</li>
+</ol>
+</details>
+<h2 id="5-une-instance-spot-15-min">5. Une instance Spot (15 min)<a class="headerlink" href="#5-une-instance-spot-15-min" title="Permanent link">&para;</a></h2>
+<p>Une VM <strong>Spot</strong> utilise la capacité <strong>inutilisée</strong> d'Azure, à prix réduit. En échange, Azure peut la reprendre à tout moment : c'est l'<strong>éviction</strong>. Créez-en une petite, sans IP publique ni port ouvert, car vous ne vous y connecterez pas :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>vm<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-spot<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image<span class="w"> </span>Ubuntu2404<span class="w"> </span>--size<span class="w"> </span><span class="nv">$VM_SIZE</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--priority<span class="w"> </span>Spot<span class="w"> </span>--eviction-policy<span class="w"> </span>Deallocate<span class="w"> </span>--max-price<span class="w"> </span>-1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--public-ip-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span>--nsg-rule<span class="w"> </span>NONE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-username<span class="w"> </span>azureuser<span class="w"> </span>--ssh-key-values<span class="w"> </span><span class="nv">$SSH_KEY</span>.pub<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">03</span>
+</code></pre></div>
+<p><code>--max-price -1</code> signifie que vous acceptez de payer jusqu'au prix normal. La VM ne sera donc évincée que si Azure a besoin de la capacité, jamais pour une question de prix.</p>
+<p>Vérifiez sa configuration, puis simulez une éviction :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>vm<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-spot<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"{priorite:priority, eviction:evictionPolicy, prixMax:billingProfile.maxPrice}"</span><span class="w"> </span>-o<span class="w"> </span>table
+
+az<span class="w"> </span>vm<span class="w"> </span>simulate-eviction<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-spot
+
+<span class="c1"># À relancer toutes les 30 secondes, jusqu'au changement d'état</span>
+az<span class="w"> </span>vm<span class="w"> </span>get-instance-view<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>vm-spot<span class="w"> </span>--query<span class="w"> </span><span class="s2">"instanceView.statuses[1].displayStatus"</span><span class="w"> </span>-o<span class="w"> </span>tsv
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<ol>
+<li>Dans quel état se trouve la VM après l'éviction ? Combien de temps cela a-t-il pris ?</li>
+<li>Avec <code>--eviction-policy Deallocate</code>, que reste-t-il de facturé ? Et avec <code>Delete</code> ?</li>
+<li>Comment une application qui tourne sur la VM peut-elle savoir qu'elle va être évincée ? (cours, partie 3)</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li><strong>L'état.</strong> La VM passe à <code>VM deallocated</code>. Notez le délai observé dans votre compte rendu. Vous pouvez la redémarrer avec <code>az vm start</code>, si Azure a de nouveau de la capacité Spot.</li>
+<li><strong>La facturation.</strong><ul>
+<li>Avec <code>Deallocate</code>, le calcul n'est plus facturé, mais le <strong>disque</strong> reste facturé, comme pour une VM désallouée au TD 2.</li>
+<li>Avec <code>Delete</code>, la VM et ses disques sont supprimés. Plus rien n'est facturé, mais les données sont perdues.</li>
+</ul>
+</li>
+<li><strong>Le préavis.</strong> Azure publie un événement <code>Preempt</code> dans les <strong>Scheduled Events</strong>, que la VM lit sur le service de métadonnées (<code>169.254.169.254</code>). Le préavis est d'environ <strong>30 secondes</strong> : juste le temps de sauvegarder son état ou de terminer proprement.</li>
+</ol>
+</details>
+<p>Comparez ensuite les prix grâce à l'<strong>API publique de tarification</strong> (sans authentification) :</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://prices.azure.com/api/retail/prices?\$filter=armRegionName%20eq%20'</span><span class="nv">$LOC</span><span class="s2">'%20and%20armSkuName%20eq%20'</span><span class="nv">$VM_SIZE</span><span class="s2">'%20and%20priceType%20eq%20'Consumption'"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+<span class="s2">import sys, json</span>
+<span class="s2">for i in json.load(sys.stdin)['Items']:</span>
+<span class="s2">    if 'Windows' not in i['productName']:</span>
+<span class="s2">        print(f\"{i['skuName']:&lt;28} {i['retailPrice']:.4f} {i['currencyCode']}/h\")"</span>
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Question</p>
+<p>Quel est le pourcentage de remise de la version <strong>Spot</strong> ? Pour quelles charges de travail de votre entreprise serait-ce pertinent ?</p>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<ul>
+<li><strong>Le calcul.</strong> Remise = 1 − (prix de la ligne <code>… Spot</code> / prix de la ligne normale). En décembre 2026, elle était d'environ <strong>80 %</strong> pour <code>F1als_v7</code> en <code>francecentral</code>. Microsoft annonce <strong>jusqu'à 90 %</strong>. Le prix Spot varie selon la région et la capacité disponible : comparez les lignes obtenues, pas un chiffre du cours. Ignorez une éventuelle ligne <code>Low Priority</code>, qui concerne Azure Batch.</li>
+<li><strong>Les charges pertinentes.</strong> Celles qui supportent une interruption avec 30 secondes de préavis : calculs par lots, agents de build CI, rendus, tests, environnements de développement, entraînement de modèles avec points de reprise.</li>
+<li><strong>Les charges à éviter.</strong> Les bases de données, les services avec état, et tout ce qui doit rester disponible en continu sans autre instance pour prendre le relais.</li>
+</ul>
+</details>
+<div class="admonition note">
+<p class="admonition-title">Si Spot est refusé</p>
+<p>Sur certaines offres (Azure for Students, offres sponsorisées), Spot est refusé, ou limité par le quota <em>Total Regional Low-priority vCPUs</em> (section 6 de l'audit). Notez simplement le message obtenu. La comparaison de prix par l'API fonctionne dans tous les cas. La série B v1 est <strong>exclue</strong> de Spot, mais les tailles choisies par l'audit (v7 ou B v2) sont compatibles.</p>
+</div>
+<h2 id="6-serverless-un-conteneur-qui-descend-a-zero-20-min">6. Serverless : un conteneur qui descend à zéro (20 min)<a class="headerlink" href="#6-serverless-un-conteneur-qui-descend-a-zero-20-min" title="Permanent link">&para;</a></h2>
+<p>Cette partie utilise <strong>Azure Container Apps</strong> (fournisseur <code>Microsoft.App</code>, enregistré au TD 0). Si la création échoue avec <code>MissingSubscriptionRegistration</code>, vérifiez l'enregistrement : <code>az provider show -n Microsoft.App --query registrationState</code>.</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>extension<span class="w"> </span>add<span class="w"> </span>--name<span class="w"> </span>containerapp<span class="w"> </span>--upgrade<span class="w"> </span>--only-show-errors
+
+az<span class="w"> </span>containerapp<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>cae-td03<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOC</span><span class="w"> </span>--logs-destination<span class="w"> </span>none<span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">03</span>
+
+az<span class="w"> </span>containerapp<span class="w"> </span>create<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>ca-td03<span class="w"> </span>--environment<span class="w"> </span>cae-td03<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image<span class="w"> </span>mcr.microsoft.com/k8se/quickstart:latest<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ingress<span class="w"> </span>external<span class="w"> </span>--target-port<span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--min-replicas<span class="w"> </span><span class="m">0</span><span class="w"> </span>--max-replicas<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scale-rule-name<span class="w"> </span>http<span class="w"> </span>--scale-rule-type<span class="w"> </span>http<span class="w"> </span>--scale-rule-http-concurrency<span class="w"> </span><span class="m">5</span><span class="w"> </span>--tags<span class="w"> </span><span class="nv">td</span><span class="o">=</span><span class="m">03</span>
+
+<span class="nv">URL</span><span class="o">=</span>https://<span class="k">$(</span>az<span class="w"> </span>containerapp<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>ca-td03<span class="w"> </span>--query<span class="w"> </span>properties.configuration.ingress.fqdn<span class="w"> </span>-o<span class="w"> </span>tsv<span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$URL</span>
+</code></pre></div>
+<ol>
+<li>Appelez l'URL une première fois et mesurez le temps : <code>curl -s -o /dev/null -w "%{time_total}s\n" $URL</code>. Recommencez : la différence est le <strong>démarrage à froid</strong>.</li>
+<li>
+<p>Envoyez une rafale de requêtes et observez le nombre de répliques :</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">300</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span><span class="nv">$URL</span><span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="k">done</span><span class="p">;</span><span class="w"> </span><span class="nb">wait</span>
+az<span class="w"> </span>containerapp<span class="w"> </span>replica<span class="w"> </span>list<span class="w"> </span>-g<span class="w"> </span><span class="nv">$RG</span><span class="w"> </span>-n<span class="w"> </span>ca-td03<span class="w"> </span>--query<span class="w"> </span><span class="s2">"length(@)"</span>
+</code></pre></div>
+</li>
+<li>
+<p>Attendez 5 à 10 minutes sans trafic et recomptez les répliques.</p>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Comparaison</p>
+<p>Remplissez le tableau : VM Scale Set et Container Apps, pour le délai d'ajout de capacité, le minimum d'instances, ce que vous payez sans trafic, ce que vous devez gérer.</p>
+</div>
+<details class="success">
+<summary>Éléments de réponse</summary>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>VM Scale Set</th>
+<th>Container Apps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Délai d'ajout de capacité</td>
+<td><strong>Minutes</strong> : fenêtre de 5 min, création de la VM, cloud-init</td>
+<td><strong>Secondes</strong> : une nouvelle réplique du conteneur ; un démarrage à froid depuis zéro</td>
+</tr>
+<tr>
+<td>Minimum d'instances</td>
+<td>1 dans ce TD (<code>--min-count 1</code>)</td>
+<td><strong>0</strong> (<code>--min-replicas 0</code>)</td>
+</tr>
+<tr>
+<td>Ce que vous payez sans trafic</td>
+<td>Les VM restantes, leurs disques, l'IP du Load Balancer, la NAT Gateway</td>
+<td>Rien pour les répliques : à zéro, plus de calcul facturé</td>
+</tr>
+<tr>
+<td>Ce que vous devez gérer</td>
+<td>Le système (mises à jour, image), cloud-init, le Load Balancer, la sonde, les règles d'autoscale, le NSG, la sortie Internet</td>
+<td>L'image du conteneur et la règle de mise à l'échelle : la plateforme gère le reste</td>
+</tr>
+</tbody>
+</table>
+<p>Le prix du serverless : le démarrage à froid, moins de contrôle sur l'environnement, et un modèle de facturation qui devient cher sous une charge forte et constante.</p>
+</details>
+<h2 id="nettoyage">Nettoyage<a class="headerlink" href="#nettoyage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>scripts/nettoyage.sh
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Vérifiez</p>
+<p>La NAT Gateway et les IP publiques sont facturées à l'heure, même sans trafic. Le groupe doit être <strong>vide</strong>.</p>
+</div>
+<h2 id="ce-quil-faut-retenir">Ce qu'il faut retenir<a class="headerlink" href="#ce-quil-faut-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Élasticité = instances <strong>identiques et sans état</strong> + <strong>répartiteur</strong> avec <strong>sonde</strong> + <strong>règles</strong> de scale out <strong>et</strong> de scale in.</li>
+<li>L'autoscale réagit en <strong>minutes</strong> ; le serverless en <strong>secondes</strong>, jusqu'à <strong>zéro</strong>.</li>
+<li>Spot : jusqu'à 90 % moins cher, mais Azure peut reprendre la VM avec 30 secondes de préavis. Pas pour toutes les tailles : la série B v1 en est exclue.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
