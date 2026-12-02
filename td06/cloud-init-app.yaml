@@ -1,0 +1,9 @@
+#cloud-config
+# ASCII uniquement (voir td02/cloud-init.yaml).
+# TD 6 - VM supervisee : Docker + node_exporter + stress-ng
+package_update: true
+packages:
+  - stress-ng
+runcmd:
+  - curl -fsSL https://get.docker.com | sh
+  - docker run -d --restart=always --name node-exporter --net=host --pid=host -v /:/host:ro,rslave prom/node-exporter:v1.9.1 --path.rootfs=/host

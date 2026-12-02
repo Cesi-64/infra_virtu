@@ -1,0 +1,10 @@
+site/
+.terraform/
+*.tfstate*
+.env
+*.pem
+.infal200.env
+env
+site
+enseignant
+CLAUD.md

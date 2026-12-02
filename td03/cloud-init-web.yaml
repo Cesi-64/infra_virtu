@@ -1,0 +1,10 @@
+#cloud-config
+# ASCII uniquement (voir td02/cloud-init.yaml).
+# TD 3 - Chaque instance du VM Scale Set sert une page qui affiche son nom
+package_update: true
+packages:
+  - nginx
+  - stress-ng
+runcmd:
+  - echo "<h1>Instance $(hostname)</h1><p>INFAL200 &middot; TD 3</p>" > /var/www/html/index.html
+  - systemctl enable --now nginx

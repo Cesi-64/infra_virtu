@@ -1,0 +1,52 @@
+site_name: INFAL200 · Travaux dirigés
+site_description: Expertise des infrastructures virtuelles et cloud — TD sur Azure
+docs_dir: docs
+theme:
+  name: material
+  language: fr
+  palette:
+    primary: indigo
+    accent: cyan
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+nav:
+  - Accueil: index.md
+  - "Jour 1":
+      - "TD 0 · Prendre son compte": td00-compte.md
+      - "TD 1 · Consoles et organisation": td01-consoles.md
+  - "Jour 2":
+      - "TD 2 · VM et Docker": td02-vm-docker.md
+      - "TD 3 · Élasticité": td03-elasticite.md
+  - "Jour 3":
+      - "TD 4 · Réseau et accès": td04-reseau-iam.md
+      - "TD 5 · Données": td05-donnees.md
+  - "Jour 4":
+      - "TD 6 · Supervision": td06-supervision.md
+      - "TD 7 · Étude de cas Logirest": td07-logirest.md
+  - "Jour 5":
+      - "TD 8 · FinOps": td08-finops.md
+      - "TD 9 · Quiz de certification": td09-quiz.md
+  - Annexes:
+      - Aide-mémoire Azure CLI: annexes/aide-memoire.md
+      - Dépannage: annexes/depannage.md
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+extra_css:
+  - stylesheets/extra.css

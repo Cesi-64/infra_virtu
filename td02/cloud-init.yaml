@@ -1,0 +1,12 @@
+#cloud-config
+# TD 2 - Installe Docker et lance un conteneur nginx au premier demarrage
+# ASCII uniquement : az vm create --custom-data encode le fichier en latin-1,
+# un accent rend le YAML illisible et cloud-init ignore tout le fichier.
+package_update: true
+packages:
+  - ca-certificates
+  - curl
+runcmd:
+  - curl -fsSL https://get.docker.com | sh
+  - usermod -aG docker azureuser
+  - docker run -d --restart=always -p 80:80 --name web nginx:1.27-alpine

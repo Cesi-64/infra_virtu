@@ -1,0 +1,21 @@
+# TD 6 · Règles d'alerte
+groups:
+  - name: infal200
+    rules:
+      - alert: CibleInjoignable
+        expr: up == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.instance }} ne répond plus"
+
+      - alert: CPUElevee
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 80
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "CPU > 80 % sur {{ $labels.instance }} ({{ $value | printf \"%.0f\" }} %)"
+
+      # À compléter dans le TD : disque racine rempli à plus de 85 %
+      # - alert: DisquePlein
+      #   expr: ...
